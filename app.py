@@ -2,7 +2,9 @@ from flask import Flask, render_template, request, redirect, url_for, flash
 from sqlalchemy import select
 from sqlalchemy.exc import SQLAlchemyError
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
-from banco_dados import tabela_equipamentos, tabela_servico, tabela_recurso, tabela_funcionario
+
+import database
+from banco_dados import tabela_equipamentos, tabela_servico, tabela_recurso, tabela_funcionario, tabela_usuario
 from database import *
 from functools import wraps
 from datetime import datetime
@@ -129,6 +131,11 @@ def listar_funcionarios():
     novo_funcionario = tabela_funcionario.select_todos_funcionario()
     return render_template("listar_funcionarios.html", funcionarios=novo_funcionario)
 
+@app.route("/usuarios", methods=["GET", "POST"])
+def listar_usuarios():
+    novo_usuario = tabela_usuario.select_todos_usuarios()
+    return render_template("listar_usuarios.html", usuarios=novo_usuario)
+
 @app.route("/recursos", methods=["GET", "POST"])
 def listar_recursos():
     novo_recurso = tabela_recurso.select_todos_recursos()
@@ -138,6 +145,26 @@ def listar_recursos():
 def listar_ordem_servicos():
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("listar_ordem_servicos.html", ordem_servicos=nova_ordem_servicos)
+
+@app.route("/usuarios/<id_usuario>", methods=["GET", "POST"])
+#@roles_required("Admin")
+def editar_usuario(id_usuario):
+    #Buscar o jogador no banco
+    usuario = tabela_usuario.select_um_usuario(id_usuario)
+    #Salvar as alterações
+    if request.method == "POST":
+        papel = request.form.get("nome", "").strip()
+
+        # 2- Verificar se foi digitado
+        if not papel:
+            flash("PREENCHA O PAPEL", "error")
+        else:
+            usuario.papel = papel
+            db_session.commit()
+
+    #Carregar as informações
+    #usuarios = tabela_usuario.select_todos_usuarios()
+    return render_template("editar_usuarios.html", usuario=usuario, editar = editar_usuario)
 
 @app.route("/equipamento/novo", methods=["GET", "POST"])
 #@roles_required("admin")

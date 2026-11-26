@@ -1,5 +1,7 @@
 import os
 from datetime import date, datetime
+
+from django.core.checks import database
 from sqlalchemy import create_engine, Column, Integer, String, ForeignKey, DateTime, Date
 from sqlalchemy.orm import declarative_base, relationship, sessionmaker, scoped_session
 from sqlalchemy.sql import func
@@ -53,7 +55,7 @@ class Usuario(Base, UserMixin):
     id = Column(Integer, primary_key=True, autoincrement=True)
     nome = Column(String(50), nullable=False)
     email = Column(String(120), unique=True, nullable=False)
-    papel = Column(String(50), nullable=False)
+    papel = Column(String(50), default="visitante", nullable=False)
     senha_hash = Column(String(255), nullable=False)
     criado_em = Column(DateTime, default=datetime.now)
     atualizado_em = Column(DateTime, default=datetime.now, onupdate=datetime.now)
@@ -80,6 +82,7 @@ class Funcionario(Base):
 
     def __repr__(self):
         return f"{self.nome}"
+
 
 if __name__ == "__main__":
     Base.metadata.create_all(bind=engine)

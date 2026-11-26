@@ -32,6 +32,22 @@
                     </select>
                     <br>
 
+                    <label for="recurso">Recurso </label>
+                    <select id="recurso" name="recurso_id" required>
+                    <option value=""> Recurso </option>
+                        {% for recurso in recursos %}
+                            <option value="{{ recurso.id }}">{{ recurso.nome }}</option>
+                        {% endfor %}
+                    </select>
+                    <br>
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria">
+                        <option> Substituir </option>
+                        <option> Instalar </option>
+                        <option> Manutenção </option>
+                    </select>
+                    <br>
+
                     <label for="data_abertura"> Data de Abertura </label>
                     <input type="date" id="data_abertura" name="data_abertura">
                     <br>
