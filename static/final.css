@@ -1,7 +1,7 @@
 * {
     box-sizing: border-box;
     margin: 0;
-    padding: 0;
+    padding: 0px;
 }
 
 body {
@@ -37,6 +37,7 @@ main {
     display: flex;
     flex-wrap: wrap;
     flex-direction: column;
+    padding: 10px;
 }
 
 .titulo_login {
@@ -191,8 +192,6 @@ input {
 table {
     width: 100%;
     border-collapse: collapse;
-    margin: 8px;
-
 }
 
 th, td {
