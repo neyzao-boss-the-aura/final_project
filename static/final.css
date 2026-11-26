@@ -295,3 +295,23 @@ p {
     color: black;
     border: 1px solid #b81414;
 }
+
+.editar {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.editar a {
+    width: auto;
+    height: auto;
+    background-color: #b81414;
+    border-radius: 1px;
+    border: darkred;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}

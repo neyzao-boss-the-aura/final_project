@@ -1,41 +1,39 @@
 {% extends 'base.html' %}
-sdfgefed
+
 {% block conteudo %}
+    <section class="painel">
+        <div class="titulos_listas">
+            Lista dos Usuários Cadastrados
+        </div>
 
-    <section class="painel formulario">
-            <section class="painel">
-                <div class="titulos_listas">
-                Lista dos usuários cadastrados
-                </div>
+        {% if usuarios %}
+            <table>
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nome</th>
+                        <th>Papel</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for usuario in usuarios %}
+                        <tr>
+                            <td>{{ usuario.id }}</td>
+                            <td>{{ usuario.nome }}</td>
+                            <td>{{ usuario.papel }}</td>
+                            <td>
+                                <div class="editar">
+                                    <a href="{{ url_for('editar_usuario', id_usuario=usuario.id) }}"> Mudar Papel </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+    {% else %}
+        <p> Nenhum Usuário Cadastrado </p>
+    {% endif %}
 
-                {% if usuarios %}
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Id</th>
-                                <th>Nome</th>
-                                <th>Papel</th>
-                                <th>Ações</th>
-
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {% for usuario in usuarios %}
-                                <tr>
-                                    <td>{{ usuario.id }}</td>
-                                    <td>{{ usuario.nome }}</td>
-                                    <td>{{ usuario.papel }}</td>
-                                    <td>
-                                        <a href="{{ url_for('editar_usuario', id_usuario=usuario.id) }}"> Mudar Papel </a>
-                                    </td>
-                                </tr>
-                            {% endfor %}
-                        </tbody>
-                    </table>
-                {% else %}
-                    <p> Nenhum Usuário Cadastrado </p>
-                {% endif %}
-
-            </section>
-
+    </section>
 {% endblock conteudo %}
