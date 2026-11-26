@@ -59,6 +59,19 @@ main {
     justify-content: center;
 }
 
+.titulo_inicial {
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+}
+
+.titulo_inicial_p {
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+}
+
 .titulos_listas {
     font-size: 25px;
     font-weight: bold;
@@ -294,4 +307,24 @@ p {
     background-color: #ffecea;
     color: black;
     border: 1px solid #b81414;
+}
+
+.editar {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.editar a {
+    width: auto;
+    height: auto;
+    background-color: #b81414;
+    border-radius: 1px;
+    border: darkred;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
 }

@@ -39,7 +39,9 @@
                                 <td>{{ funcionario.contratado_em }}</td>
                                 <td>{{ funcionario.estado }}</td>
                                 <td>
-                                    <a href="{{ url_for('editar_funcionarios', id_funcionario=funcionario.id) }}">Editar </a>
+                                    <div class="editar">
+                                        <a href="{{ url_for('editar_funcionarios', id_funcionario=funcionario.id) }}">Editar </a>
+                                    </div>
                                 </td>
                             </tr>
                         {% endfor %}
