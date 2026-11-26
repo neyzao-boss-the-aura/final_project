@@ -44,7 +44,7 @@
 
                     <label for="recurso">Recurso </label>
                     <select id="recurso" name="recurso_id" required>
-                    <option value=""> Recurso </option>
+                    <option value=""> Selecione o Recurso </option>
                         {% for recurso in recursos %}
                             <option value="{{ recurso.id }}">{{ recurso.nome }}</option>
                         {% endfor %}
