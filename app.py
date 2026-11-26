@@ -279,8 +279,10 @@ def nova_ordem_servicos():
         return redirect(url_for("nova_ordem_servicos"))
 
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
+    funcionarios = tabela_funcionario.select_todos_funcionario()
+
     print(nova_ordem_servicos)
-    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos)
+    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, funcionarios=funcionarios)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
 #@roles_required("admin")
