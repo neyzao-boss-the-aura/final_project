@@ -34,7 +34,7 @@ class Ordem(Base):
     estado = Column(String(50))
     recurso = Column(String(50))
     equipamento = Column(String(50))
-    data_abertura = Column(DateTime, default=datetime.now)
+    data_abertura = Column(DateTime, server_default=func.now())
     data_prazo = Column(Date)
     descricao = Column(String(350))
 

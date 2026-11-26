@@ -290,7 +290,6 @@ def nova_ordem_servicos():
         estado = request.form.get("estado", "").strip()
         recurso = request.form.get("recurso", "").strip()
         equipamento = request.form.get("equipamento", "").strip()
-        data_abertura = request.form.get("data_abertura", "").strip()
         data_prazo = request.form.get("data_prazo", "").strip()
         descricao = request.form.get("descricao", "").strip()
 
@@ -309,9 +308,6 @@ def nova_ordem_servicos():
         if not equipamento:
             flash('Por favor, insira o equipamento', 'error')
             return redirect(url_for("nova_ordem_servicos"))
-        if not data_abertura:
-            flash('Por favor, insira a data de abertura', 'error')
-            return redirect(url_for("nova_ordem_servicos"))
         if not data_prazo:
             flash('Por favor, insira a data do prazo', 'error')
             return redirect(url_for("nova_ordem_servicos"))
@@ -320,7 +316,8 @@ def nova_ordem_servicos():
             return redirect(url_for("nova_ordem_servicos"))
 
         else:
-            tabela_servico.salvar(responsavel=responsavel, prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento, data_abertura=data_abertura, data_prazo=data_prazo, descricao=descricao)
+            tabela_servico.salvar(responsavel=responsavel,
+                                  prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento, data_prazo=data_prazo, descricao=descricao)
             db_session.commit()
             return redirect(url_for("nova_ordem_servicos"))
 
