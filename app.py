@@ -4,7 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from flask_login import LoginManager, login_user, logout_user, login_required, current_user
 
 import database
-from banco_dados import tabela_equipamentos, tabela_servico, tabela_recurso, tabela_funcionario, tabela_usuario
+from banco_dados import tabela_equipamentos, tabela_servico, tabela_recurso, tabela_usuario
 from database import *
 from functools import wraps
 from datetime import datetime
@@ -171,9 +171,7 @@ def editar_usuario(id_usuario):
     #Carregar as informações
     #usuarios = tabela_usuario.select_todos_usuarios()
     return render_template("editar_usuarios.html", usuario=usuario, editar = editar_usuario)
-#adm = tudo
-#tecnico = tudo menos editar papel
-#funcionario = só abrir ordem
+
 @app.route("/equipamento/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Tecnico")
 def novo_equipamento():
@@ -249,9 +247,9 @@ def novo_recurso():
         return redirect(url_for("novo_recurso"))
 
     recursos = tabela_recurso.select_todos_recursos()
-    funcionarios = tabela_funcionario.select_todos_funcionario()
+    usuarios = tabela_usuario.select_todos_usuarios()
     print(recursos)
-    return render_template("novo_recurso.html", novo_recurso=recursos, funcionarios=funcionarios)
+    return render_template("novo_recurso.html", novo_recurso=recursos, usuarios=usuarios)
 
 @app.route("/recursos/<id_recurso>", methods=["GET", "POST"])
 @roles_required("Administrador", "Tecnico")
@@ -288,6 +286,8 @@ def nova_ordem_servicos():
         responsavel = request.form.get("responsavel", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
+        recurso = request.form.get("recurso", "").strip()
+        equipamento = request.form.get("equipamento", "").strip()
         data_abertura = request.form.get("data_abertura", "").strip()
         data_prazo = request.form.get("data_prazo", "").strip()
         descricao = request.form.get("descricao", "").strip()
@@ -301,6 +301,12 @@ def nova_ordem_servicos():
         if not estado:
             flash('Por favor, selecione o status da Ordem de Serviço', 'error')
             return redirect(url_for("nova_ordem_servicos"))
+        if not recurso:
+            flash('Por favor, insira o recurso', 'error')
+            return redirect(url_for("nova_ordem_servicos"))
+        if not equipamento:
+            flash('Por favor, insira o equipamento', 'error')
+            return redirect(url_for("nova_ordem_servicos"))
         if not data_abertura:
             flash('Por favor, insira a data de abertura', 'error')
             return redirect(url_for("nova_ordem_servicos"))
@@ -311,14 +317,17 @@ def nova_ordem_servicos():
             flash('Por favor, digite a descrição da OS', 'error')
             return redirect(url_for("nova_ordem_servicos"))
 
-        tabela_servico.salvar(responsavel=responsavel, prioridade=prioridade, estado=estado, data_abertura=data_abertura, data_prazo=data_prazo, descricao=descricao)
+        tabela_servico.salvar(responsavel=responsavel, prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento, data_abertura=data_abertura, data_prazo=data_prazo, descricao=descricao)
         return redirect(url_for("nova_ordem_servicos"))
 
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
-    funcionarios = tabela_funcionario.select_todos_funcionario()
+    usuarios = tabela_usuario.select_todos_usuarios()
+    equipamentos = tabela_equipamentos.select_todos_equipamentos()
+    recursos = tabela_recurso.select_todos_recursos()
 
     print(nova_ordem_servicos)
-    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, funcionarios=funcionarios)
+    print(usuarios)
+    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios, equipamentos=equipamentos, recursos=recursos)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
 @roles_required("Administrador", "Tecnico")

@@ -14,8 +14,8 @@
                     <label for="responsavel">Responsável</label>
                     <select id="responsavel" name="responsavel_id" required>
                     <option value=""> Selecione o Responsável </option>
-                        {% for funcionario in funcionarios %}
-                            <option value="{{ funcionario.id }}">{{ funcionario.nome }}</option>
+                        {% for usuario in usuarios %}
+                            <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
                         {% endfor %}
                     </select>
                     <br>

@@ -10,8 +10,8 @@
                     <label for="responsavel">Responsável da OS</label>
                     <select id="responsavel" name="responsavel_id" required>
                     <option value=""> Selecione o Responsável </option>
-                        {% for funcionario in funcionarios %}
-                            <option value="{{ funcionario.id }}">{{ funcionario.nome }}</option>
+                        {% for usuario in usuarios %}
+                            <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
                         {% endfor %}
                     </select>
                     <br>
@@ -32,6 +32,16 @@
                     </select>
                     <br>
 
+                    <br>
+                    <label for="equipamento">Equipamento</label>
+                    <select id="equipamento" name="equipamento_id" required>
+                    <option value=""> Equipamento </option>
+                        {% for equipamento in equipamentos %}
+                            <option value="{{ equipamento.id }}">{{ equipamento.nome }}</option>
+                        {% endfor %}
+                    </select>
+                    <br>
+
                     <label for="recurso">Recurso </label>
                     <select id="recurso" name="recurso_id" required>
                     <option value=""> Recurso </option>
@@ -39,6 +49,7 @@
                             <option value="{{ recurso.id }}">{{ recurso.nome }}</option>
                         {% endfor %}
                     </select>
+
                     <br>
                     <label for="categoria">Categoria</label>
                     <select id="categoria" name="categoria">
@@ -46,10 +57,6 @@
                         <option> Instalar </option>
                         <option> Manutenção </option>
                     </select>
-                    <br>
-
-                    <label for="data_abertura"> Data de Abertura </label>
-                    <input type="date" id="data_abertura" name="data_abertura">
                     <br>
 
                     <label for="data_prazo">Prazo</label>

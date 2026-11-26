@@ -32,7 +32,9 @@ class Ordem(Base):
     responsavel = Column(String(50), nullable=False)
     prioridade = Column(String(50))
     estado = Column(String(50))
-    data_abertura = Column(Date)
+    recurso = Column(String(50))
+    equipamento = Column(String(50))
+    data_abertura = Column(DateTime, default=datetime.now)
     data_prazo = Column(Date)
     descricao = Column(String(350))
 
@@ -69,20 +71,6 @@ class Usuario(Base, UserMixin):
 
     def __repr__(self):
         return f"{self.nome}"
-
-class Funcionario(Base):
-    __tablename__ = "funcionarios"
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    nome = Column(String(50), nullable=False)
-    email = Column(String(120), unique=True, nullable=False)
-    telefone = Column(String(20), nullable=False)
-    endereco = Column(String(120), nullable=False)
-    contratado_em = Column(Date, nullable=False)
-    estado = Column(String(50), nullable=False)
-
-    def __repr__(self):
-        return f"{self.nome}"
-
 
 if __name__ == "__main__":
     Base.metadata.create_all(bind=engine)
