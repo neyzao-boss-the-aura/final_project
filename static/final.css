@@ -59,6 +59,19 @@ main {
     justify-content: center;
 }
 
+.titulo_inicial {
+    font-size: 25px;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+}
+
+.titulo_inicial_p {
+    font-size: 18px;
+    display: flex;
+    justify-content: center;
+}
+
 .titulos_listas {
     font-size: 25px;
     font-weight: bold;
