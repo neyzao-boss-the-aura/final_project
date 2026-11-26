@@ -1,23 +1,16 @@
 {% extends 'base.html' %}
 
 {% block conteudo %}
-<div class="cabecalho-pagina">
-    <div>
-        <h1>Editar Usuário</h1>
-        <p class="subtitulo"></p>
-    </div>
-</div>
-
 <section class="painel formulario">
-    <h2>Editar Papel #{{ usuario.id }}</h2>
+    <h2>Editar Papel do Usuário#{{ usuario.id }}</h2>
     <form method="POST" action="{{ url_for('editar_usuario', id_usuario=usuario.id) }}">
         <div class="linha-campos">
             <div class="campo">
                 <label for="papel">Papel</label>
                 <select id="papel" name="papel">
-                    <option value="Admin" {% if usuario.papel == 'Admin' %}selected{% endif %}>Admin</option>
-                    <option value="Funcionario" {% if usuario.papel == 'Funcionario' %}selected{% endif %}>Funcionario</option>
-                    <option value="Tecnico" {% if usuario.papel == 'Tecnico' %}selected{% endif %}>Tecnico</option>
+                    <option value="Administrador" {% if usuario.papel == 'Administrador' %}selected{% endif %}>Administrador</option>
+                    <option value="Funcionario" {% if usuario.papel == 'Funcionário' %}selected{% endif %}>Funcionário</option>
+                    <option value="Tecnico" {% if usuario.papel == 'Técnico' %}selected{% endif %}>Técnico</option>
                     <option value="Visitante" {% if usuario.papel == 'Visitante' %}selected{% endif %}>Visitante</option>
                 </select>
             </div>
