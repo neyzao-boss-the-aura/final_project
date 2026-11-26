@@ -243,8 +243,10 @@ def novo_recurso():
             flash('Por favor, deixe uma nota de descrição', 'error')
             return redirect(url_for("novo_recurso"))
 
-        tabela_recurso.salvar(nome=nome, responsavel=responsavel, descricao=descricao)
-        return redirect(url_for("novo_recurso"))
+        else:
+            tabela_recurso.salvar(nome=nome, responsavel=responsavel, descricao=descricao)
+            db_session.commit()
+            return redirect(url_for("novo_recurso"))
 
     recursos = tabela_recurso.select_todos_recursos()
     usuarios = tabela_usuario.select_todos_usuarios()
@@ -317,16 +319,16 @@ def nova_ordem_servicos():
             flash('Por favor, digite a descrição da OS', 'error')
             return redirect(url_for("nova_ordem_servicos"))
 
-        tabela_servico.salvar(responsavel=responsavel, prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento, data_abertura=data_abertura, data_prazo=data_prazo, descricao=descricao)
-        return redirect(url_for("nova_ordem_servicos"))
+        else:
+            tabela_servico.salvar(responsavel=responsavel, prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento, data_abertura=data_abertura, data_prazo=data_prazo, descricao=descricao)
+            db_session.commit()
+            return redirect(url_for("nova_ordem_servicos"))
 
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
     usuarios = tabela_usuario.select_todos_usuarios()
     equipamentos = tabela_equipamentos.select_todos_equipamentos()
     recursos = tabela_recurso.select_todos_recursos()
 
-    print(nova_ordem_servicos)
-    print(usuarios)
     return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios, equipamentos=equipamentos, recursos=recursos)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])

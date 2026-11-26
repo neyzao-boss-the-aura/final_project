@@ -12,12 +12,11 @@
                     <br>
 
                     <label for="responsavel">Responsável</label>
-                    <select id="responsavel" name="responsavel_id" required>
-                    <option value=""> Selecione o Responsável </option>
-                        {% for usuario in usuarios %}
-                            <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
-                        {% endfor %}
-                    </select>
+                        <select id="responsavel" name="responsavel" required>
+                            {% for usuario in usuarios %}
+                                <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
+                            {% endfor %}
+                        </select>
                     <br>
 
                     <label for="descricao">Descrição</label>
