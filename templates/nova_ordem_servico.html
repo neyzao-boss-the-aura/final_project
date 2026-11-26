@@ -8,7 +8,7 @@
         </div>
         <form method="POST" action="{{ url_for('nova_ordem_servicos') }}">
                     <label for="responsavel">Responsável da OS</label>
-                    <select id="responsavel" name="responsavel_id" required>
+                    <select id="responsavel" name="responsavel" required>
                         {% for usuario in usuarios %}
                             <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
                         {% endfor %}
@@ -32,7 +32,7 @@
                     <br>
 
                     <label for="equipamento">Equipamento</label>
-                    <select id="equipamento" name="equipamento_id" required>
+                    <select id="equipamento" name="equipamento" required>
                         {% for equipamento in equipamentos %}
                             <option value="{{ equipamento.id }}">{{ equipamento.nome }}</option>
                         {% endfor %}
@@ -40,7 +40,7 @@
                     <br>
 
                     <label for="recurso">Recurso </label>
-                    <select id="recurso" name="recurso_id" required>
+                    <select id="recurso" name="recurso" required>
                         {% for recurso in recursos %}
                             <option value="{{ recurso.id }}">{{ recurso.nome }}</option>
                         {% endfor %}
