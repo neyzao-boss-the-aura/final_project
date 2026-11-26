@@ -317,7 +317,9 @@ def nova_ordem_servicos():
 
         else:
             tabela_servico.salvar(responsavel=responsavel,
-                                  prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento, data_prazo=data_prazo, descricao=descricao)
+                                  prioridade=prioridade, estado=estado,
+                                  recurso=recurso, equipamento=equipamento,
+                                  data_prazo=data_prazo, descricao=descricao)
             db_session.commit()
             return redirect(url_for("nova_ordem_servicos"))
 
