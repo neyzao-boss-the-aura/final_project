@@ -85,7 +85,7 @@ def logout():
 @app.route("/registro", methods=["GET", "POST"])
 def registro():
     if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
+        nome = request.form.get("nome", "").capitalize()
         email = request.form.get("email", "").strip()
         senha = request.form.get("senha", "").strip()
 
@@ -121,27 +121,32 @@ def registro():
         return render_template("login.html")
 
 @app.route("/equipamentos", methods=["GET", "POST"])
+@roles_required("Administrador", "Tecnico", "Funcionario")
 def listar_equipamentos():
     novo_equipamento = tabela_equipamentos.select_todos_equipamentos()
     print(novo_equipamento)
     return render_template("listar_equipamentos.html", equipamentos=novo_equipamento)
 
 @app.route("/funcionarios", methods=["GET", "POST"])
+@roles_required("Administrador", "Tecnico", "Funcionario")
 def listar_funcionarios():
     novo_funcionario = tabela_funcionario.select_todos_funcionario()
     return render_template("listar_funcionarios.html", funcionarios=novo_funcionario)
 
 @app.route("/usuarios", methods=["GET", "POST"])
+@roles_required("Administrador", "Tecnico", "Funcionario")
 def listar_usuarios():
     novo_usuario = tabela_usuario.select_todos_usuarios()
     return render_template("listar_usuarios.html", usuarios=novo_usuario)
 
 @app.route("/recursos", methods=["GET", "POST"])
+@roles_required("Administrador", "Tecnico", "Funcionario")
 def listar_recursos():
     novo_recurso = tabela_recurso.select_todos_recursos()
     return render_template("listar_recursos.html", recursos=novo_recurso)
 
 @app.route("/ordem_servicos", methods=["GET", "POST"])
+@roles_required("Administrador", "Tecnico", "Funcionario")
 def listar_ordem_servicos():
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("listar_ordem_servicos.html", ordem_servicos=nova_ordem_servicos)
@@ -170,7 +175,7 @@ def editar_usuario(id_usuario):
 #tecnico = tudo menos editar papel
 #funcionario = só abrir ordem
 @app.route("/equipamento/novo", methods=["GET", "POST"])
-@roles_required("Administrador")
+@roles_required("Administrador", "Tecnico")
 def novo_equipamento():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
@@ -195,7 +200,7 @@ def novo_equipamento():
     return render_template("novo_equipamento.html", equipamentos=equipamentos_lista)
 
 @app.route("/equipamentos/<id_equipamento>", methods=["GET", "POST"])
-@roles_required("Administrador")
+@roles_required("Administrador", "Tecnico")
 def editar_equipamento(id_equipamento):
     #Buscar o jogador no banco
     equipamento = tabela_equipamentos.select_um_equipamento(id_equipamento)
@@ -223,7 +228,7 @@ def editar_equipamento(id_equipamento):
     return render_template("listar_equipamentos.html", equipamentos=equipamentos, editar = editar_equipamento)
 
 @app.route("/recurso/novo", methods=["GET", "POST"])
-@roles_required("Administrador")
+@roles_required("Administrador", "Tecnico")
 def novo_recurso():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
@@ -249,7 +254,7 @@ def novo_recurso():
     return render_template("novo_recurso.html", novo_recurso=recursos, funcionarios=funcionarios)
 
 @app.route("/recursos/<id_recurso>", methods=["GET", "POST"])
-@roles_required("Administrador")
+@roles_required("Administrador", "Tecnico")
 def editar_recurso(id_recurso):
     #Buscar o jogador no banco
     recurso = tabela_recurso.select_um_recurso(id_recurso)
@@ -277,7 +282,7 @@ def editar_recurso(id_recurso):
     return render_template("listar_recursos.html", recursos=recursos, editar = editar_recurso)
 
 @app.route("/ordem_servicos/nova", methods=["GET", "POST"])
-@roles_required("Administrador")
+@roles_required("Administrador", "Tecnico", "Funcionario")
 def nova_ordem_servicos():
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
@@ -316,7 +321,7 @@ def nova_ordem_servicos():
     return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, funcionarios=funcionarios)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
-@roles_required("Administrador" or "Tecnico")
+@roles_required("Administrador", "Tecnico")
 def editar_ordem_servicos(id_ordem_servico):
     #Buscar o jogador no banco
     ordem_servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
