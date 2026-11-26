@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<div class="cabecalho-pagina">
+    <div>
+        <h1>Editar Usuário</h1>
+        <p class="subtitulo"></p>
+    </div>
+</div>
+
+<section class="painel formulario">
+    <h2>Editar Papel #{{ usuario.id }}</h2>
+    <form method="POST" action="{{ url_for('editar_usuario', id_usuario=usuario.id) }}">
+        <div class="linha-campos">
+            <div class="campo">
+                <label for="papel">Papel</label>
+                <select id="papel" name="papel">
+                    <option value="Admin" {% if usuario.papel == 'Admin' %}selected{% endif %}>Admin</option>
+                    <option value="Funcionario" {% if usuario.papel == 'Funcionario' %}selected{% endif %}>Funcionario</option>
+                    <option value="Tecnico" {% if usuario.papel == 'Tecnico' %}selected{% endif %}>Tecnico</option>
+                    <option value="Visitante" {% if usuario.papel == 'Visitante' %}selected{% endif %}>Visitante</option>
+                </select>
+            </div>
+            <br>
+            <div class="acoes-form">
+                <button type="submit" class="botao">Salvar Alterações</button>
+                <a href="{{ url_for('listar_usuarios') }}" class="botao3">Cancelar</a>
+            </div>
+        </div>
+    </form>
+    {% if not editar %}
+    <div class="botao4">
+        <a href="{{ url_for('listar_usuarios') }}"> Listar Usuários </a>
+    </div>
+    {% endif %}
+</section>
+{% endblock conteudo %}
