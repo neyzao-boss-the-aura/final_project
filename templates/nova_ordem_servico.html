@@ -9,7 +9,7 @@
         <form method="POST" action="{{ url_for('nova_ordem_servicos') }}">
                     <label for="responsavel">Responsável da OS</label>
                     <select id="responsavel" name="responsavel_id" required>
-                    <option value=""> Responsável</option>
+                    <option value=""> Selecione o Responsável </option>
                         {% for funcionario in funcionarios %}
                             <option value="{{ funcionario.id }}">{{ funcionario.nome }}</option>
                         {% endfor %}
