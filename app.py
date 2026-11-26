@@ -241,8 +241,9 @@ def novo_recurso():
         return redirect(url_for("novo_recurso"))
 
     recursos = tabela_recurso.select_todos_recursos()
+    funcionarios = tabela_funcionario.select_todos_funcionario()
     print(recursos)
-    return render_template("novo_recurso.html", novo_recurso=recursos)
+    return render_template("novo_recurso.html", novo_recurso=recursos, funcionarios=funcionarios)
 
 @app.route("/recursos/<id_recurso>", methods=["GET", "POST"])
 #@roles_required("admin")
