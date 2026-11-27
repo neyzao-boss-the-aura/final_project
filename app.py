@@ -127,12 +127,6 @@ def listar_equipamentos():
     print(novo_equipamento)
     return render_template("listar_equipamentos.html", equipamentos=novo_equipamento)
 
-@app.route("/funcionarios", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico", "Funcionario")
-def listar_funcionarios():
-    novo_funcionario = tabela_funcionario.select_todos_funcionario()
-    return render_template("listar_funcionarios.html", funcionarios=novo_funcionario)
-
 @app.route("/usuarios", methods=["GET", "POST"])
 @roles_required("Administrador", "Tecnico", "Funcionario")
 def listar_usuarios():
@@ -162,12 +156,12 @@ def editar_usuario(id_usuario):
 
         # 2- Verificar se foi digitado
         if not papel:
-            flash("PREENCHA O PAPEL", "error")
+            flash("Preencha o papel", "error")
         if usuario.id == current_user.id:
             flash('VOCÊ NÃO PODE ALTERAR SEU PAPEL DE ADM GERAL', 'error')
             return redirect(url_for('listar_usuarios'))
         else:
-            flash("PAPEL DO USUÁRIO ATUALIZADO", "success")
+            flash("Papel do usuário modificado com sucesso", "success")
             usuario.papel = papel
             db_session.commit()
 

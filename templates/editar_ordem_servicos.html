@@ -2,7 +2,7 @@
 
 {% block conteudo %}
 <section class="painel formulario">
-    <h2>Editar Ordem de Serviço ({{ ordem_servico.id}})</h2>
+    <h2><span>Editar Ordem de Serviço ({{ ordem_servico.id}}°)</span></h2>
 
     <form method="POST" action="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">
         <div class="linha-campos">
@@ -93,7 +93,9 @@
             <br>
             <div class="acoes-form">
                 <button type="submit" class="botao">Salvar Alterações</button>
-                <a href="{{ url_for('listar_ordem_servicos') }}" class="botao botao-secundario">Cancelar</a>
+                <div class="botao3">
+                    <a href="{{ url_for('listar_ordem_servicos') }}" class="botao botao-secundario">Cancelar</a>
+                </div>
             </div>
     </form>
 </section>

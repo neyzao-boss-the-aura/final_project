@@ -6,9 +6,7 @@
     </div>
     {% if request.endpoint == 'listar_recursos' %}
     <section class="painel">
-        <div class="titulos_listas">
-            Lista dos Recursos Cadastrados
-        </div>
+            <h2><span>Lista dos Recursos Cadastrados</span></h2>
         <br>
 
         {% if recursos %}
@@ -28,7 +26,7 @@
                                 <td>{{ recurso.id }}</td>
                                 <td>{{ recurso.nome }}</td>
                                 <td>{{ recurso.responsavel }}</td>
-                                <td>{{ "..." }}</td>
+                                <td>{{ recurso.descricao }}</td>
                             </tr>
                         {% endfor %}
                     </tbody>

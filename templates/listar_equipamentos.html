@@ -5,9 +5,7 @@
         <a href="{{ url_for('novo_equipamento') }}" class="botao">ㅤCadastrar Equipamentoㅤ</a>
     </div>
     <section class="painel">
-        <div class="titulos_listas">
-           Lista dos Equipamentos Cadastrados
-        </div>
+        <h2><span>Lista dos Equipamentos Cadastrados</span></h2>
         <br>
 
         {% if equipamentos %}
@@ -26,7 +24,7 @@
                             <td>{{ equipamento.id }}</td>
                             <td>{{ equipamento.nome }}</td>
                             <td>{{ equipamento.quantidade }}</td>
-                            <td>{{ "..." }}</td>
+                            <td>{{ equipamento.nota_usuario }}</td>
                         </tr>
                     {% endfor %}
                 </tbody>

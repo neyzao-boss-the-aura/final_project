@@ -3,9 +3,7 @@
 {% block conteudo %}
     {% if request.endpoint == 'nova_ordem_servicos' %}
     <section class="painel formulario">
-        <div class="titulos_cadastros">
-            Cadastro de Ordem de Serviço
-        </div>
+        <h2><span>Cadastro de Ordem de Serviço</span></h2>
         <form method="POST" action="{{ url_for('nova_ordem_servicos') }}">
                     <label for="responsavel">Responsável da OS</label>
                     <select id="responsavel" name="responsavel" required>
@@ -86,7 +84,7 @@
     <br>
     {% if not editar %}
     <div class="botao4">
-        <a href="{{ url_for('listar_ordem_servicos') }}"> Listar Ordens de Serviços</a>
+        <a href="{{ url_for('listar_ordem_servicos') }}">ㅤListar Ordens de Serviçosㅤ</a>
     </div>
     {% endif %}
     {% endif %}

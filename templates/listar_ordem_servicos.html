@@ -6,9 +6,7 @@
     <a href="{{ url_for('nova_ordem_servicos') }}" >ㅤCadastrar Ordem de Serviçoㅤ</a>
     </div>
     <section class="painel">
-        <div class="titulos_listas">
-            Lista das Ordens de Serviços Cadastradas
-        </div>
+        <h2><span>Lista das Ordens de Serviços Cadastradas</span></h2>
         <br>
 
         {% if ordem_servicos %}
@@ -37,7 +35,9 @@
                                 <td>{{ ordem_servico.data_abertura }}</td>
                                 <td>{{ ordem_servico.data_prazo }}</td>
                                 <td>
-                                    <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">ㅤEditarㅤ</a>
+                                    <div class="editar">
+                                        <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">ㅤEditarㅤ</a>
+                                    </div>
                                 </td>
                             </tr>
                         {% endfor %}

@@ -2,9 +2,7 @@
 
 {% block conteudo %}
     <section class="painel formulario">
-        <div class="titulos_cadastros">
-            Editar Papel do Usuário ({{ usuario.nome }})
-        </div>
+        <h2><span>Editar Papel do Usuário ({{ usuario.nome }})</span></h2>
         <form method="POST" action="{{ url_for('editar_usuario', id_usuario=usuario.id) }}">
             <label for="papel">Papel</label>
             <select id="papel" name="papel">

@@ -3,9 +3,7 @@
 {% block conteudo %}
 {% if request.endpoint == 'novo_recurso' %}
     <section class="painel formulario">
-        <div class="titulos_cadastros">
-            Cadastro de Recurso
-        </div>
+        <h2><span>Cadastro de Recurso</span></h2>
         <form method="POST" action="{{ url_for('novo_recurso') }}">
                     <label for="nome">Nome</label>
                     <input type="text" id="nome" name="nome">
@@ -36,7 +34,7 @@
     <br>
     {% if not editar %}
     <div class="botao4">
-        <a href="{{ url_for('listar_recursos') }}"> Listar Recursos </a>
+        <a href="{{ url_for('listar_recursos') }}">ㅤListar Recursosㅤ</a>
     </div>
     {% endif %}
 {% endif %}
