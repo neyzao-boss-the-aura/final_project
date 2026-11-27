@@ -338,40 +338,45 @@ def nova_ordem_servicos():
 def editar_ordem_servicos(id_ordem_servico):
     #Buscar o jogador no banco
     ordem_servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
+    usuarios = tabela_usuario.select_todos_usuarios()
     #Salvar as alterações
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
-        data_abertura = request.form.get("data_abertura", "").strip()
+        recurso = request.form.get("recurso", "").strip()
+        equipamento = request.form.get("equipamento", "").strip()
         data_prazo = request.form.get("data_prazo", "").strip()
         descricao = request.form.get("descricao", "").strip()
 
         # 2- Verificar se foi digitado
         if not responsavel:
-            flash('Por favor, insira o nome do responsável', 'error')
+            flash('Por favor, selecione o nome do responsável', 'error')
         if not prioridade:
-            flash('Por favor, insira a prioridade', 'error')
+            flash('Por favor, selecione a prioridade', 'error')
         if not estado:
             flash('Por favor, selecione o status da OS', 'error')
-        if not data_abertura:
-            flash('Por favor, insira a data de abertura', 'error')
+        if not recurso:
+            flash('Por favor, selecione o recurso', 'error')
+        if not equipamento:
+            flash('Por favor, selecione o equipamento', 'error')
         if not data_prazo:
-            flash('Por favor, insira a data do prazo', 'error')
+            flash('Por favor, selecione a data do prazo', 'error')
         if not descricao:
             flash('Por favor, digite a descrição da OS', 'error')
         else:
             ordem_servico.responsavel = responsavel
             ordem_servico.prioridade = prioridade
             ordem_servico.estado = estado
-            ordem_servico.data_abertura = data_abertura
+            ordem_servico.recurso = recurso
+            ordem_servico.equipamento = equipamento
             ordem_servico.data_prazo = data_prazo
             ordem_servico.descricao = descricao
             db_session.commit()
 
     #Carregar as informações
-    ordem_servicos = tabela_servico.select_todos_ordem()
-    return render_template("listar_ordem_servicos.html", ordem_servicos=ordem_servicos, editar = editar_ordem_servicos)
+    #ordem_servicos = tabela_servico.select_todos_ordem()
+    return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico, usuarios=usuarios, editar=editar_ordem_servicos)
 
 if __name__ == "__main__":
     app.run(debug=True)
