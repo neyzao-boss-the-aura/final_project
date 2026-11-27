@@ -11,8 +11,10 @@
                 <label for="responsavel">Responsável</label>
                     <select name="responsavel" id="responsavel_id">
                     {% for usuario in usuarios %}
-                        <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
+                        {% if not usuario.papel == 'Visitante' %}
+                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
                         {{ usuario.nome }}</option>
+                        {% endif %}
                     {% endfor %}
                     </select>
                 </div>
@@ -21,8 +23,12 @@
                 <label for="executor">Executor</label>
                     <select name="executor" id="executor_id">
                     {% for usuario in usuarios %}
-                        <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
-                        {{ usuario.nome }}</option>
+                        {% if not usuario.papel == 'Visitante' %}
+                            {% if not usuario.papel == 'Funcionario' %}
+                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
+                            {{ usuario.nome }}</option>
+                            {% endif %}
+                        {% endif %}
                     {% endfor %}
                     </select>
                 </div>
