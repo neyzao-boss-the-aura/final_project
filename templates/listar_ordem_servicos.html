@@ -3,12 +3,13 @@
 {% block conteudo %}
 
     <div class="botao4">
-    <a href="{{ url_for('nova_ordem_servicos') }}" >Cadastrar Ordem de Serviço</a>
+    <a href="{{ url_for('nova_ordem_servicos') }}" >ㅤCadastrar Ordem de Serviçoㅤ</a>
     </div>
     <section class="painel">
         <div class="titulos_listas">
             Lista das Ordens de Serviços Cadastradas
         </div>
+        <br>
 
         {% if ordem_servicos %}
             <table>
@@ -34,7 +35,7 @@
                                 <td>{{ ordem_servico.data_abertura }}</td>
                                 <td>{{ ordem_servico.data_prazo }}</td>
                                 <td>
-                                    <a href="">Editar </a>
+                                    <a href="">ㅤEditarㅤ</a>
                                 </td>
                             </tr>
                         {% endfor %}

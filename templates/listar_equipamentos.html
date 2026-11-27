@@ -2,12 +2,13 @@
 
 {% block conteudo %}
     <div class="botao4">
-        <a href="{{ url_for('novo_equipamento') }}" class="botao">Cadastrar Equipamento</a>
+        <a href="{{ url_for('novo_equipamento') }}" class="botao">ㅤCadastrar Equipamentoㅤ</a>
     </div>
     <section class="painel">
         <div class="titulos_listas">
            Lista dos Equipamentos Cadastrados
         </div>
+        <br>
 
         {% if equipamentos %}
             <table>
@@ -29,7 +30,7 @@
                             <td>{{ equipamento.nota_usuario }}</td>
                             <td>
                                 <div class="editar">
-                                    <a href="{{ url_for('editar_equipamento', id_equipamento=equipamento.id) }}">Editar </a>
+                                    <a href="{{ url_for('editar_equipamento', id_equipamento=equipamento.id) }}">ㅤEditarㅤ</a>
                                 </div>
                             </td>
                         </tr>

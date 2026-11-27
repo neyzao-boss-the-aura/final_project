@@ -2,13 +2,14 @@
 
 {% block conteudo %}
     <div class="botao4">
-        <a href="{{ url_for('novo_recurso') }}" >Cadastrar Recurso</a>
+        <a href="{{ url_for('novo_recurso') }}" >ㅤCadastrar Recursoㅤ</a>
     </div>
     {% if request.endpoint == 'listar_recursos' %}
     <section class="painel">
         <div class="titulos_listas">
             Lista dos Recursos Cadastrados
         </div>
+        <br>
 
         {% if recursos %}
             <table>
@@ -31,7 +32,7 @@
                                 <td>{{ recurso.descricao }}</td>
                                 <td>
                                     <div class="editar">
-                                        <a href="{{ url_for('editar_recurso', id_recurso=recurso.id) }}">Editar </a>
+                                        <a href="{{ url_for('editar_recurso', id_recurso=recurso.id) }}">ㅤEditarㅤ</a>
                                     </div>
                                 </td>
                             </tr>
