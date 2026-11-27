@@ -339,6 +339,8 @@ def editar_ordem_servicos(id_ordem_servico):
     #Buscar o jogador no banco
     ordem_servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
     usuarios = tabela_usuario.select_todos_usuarios()
+    equipamentos = tabela_equipamentos.select_todos_equipamentos()
+    recursos = tabela_recurso.select_todos_recursos()
     #Salvar as alterações
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
@@ -376,7 +378,9 @@ def editar_ordem_servicos(id_ordem_servico):
 
     #Carregar as informações
     #ordem_servicos = tabela_servico.select_todos_ordem()
-    return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico, usuarios=usuarios, editar=editar_ordem_servicos)
+    return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico,
+                           usuarios=usuarios, equipamentos=equipamentos,
+                           recursos=recursos, editar=editar_ordem_servicos)
 
 if __name__ == "__main__":
     app.run(debug=True)

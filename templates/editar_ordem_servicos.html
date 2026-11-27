@@ -35,6 +35,35 @@
                 </select>
             </div>
             <br>
+                <div class="campo">
+                <label for="equipamento">Equipamento</label>
+                    <select name="equipamento" id="equipamento_id">
+                    {% for equipamento in equipamentos %}
+                        <option value="{{ equipamento.nome }}" {% if equipamento.nome == ordem_servico.equipamento_nome %}selected{% endif %}>
+                        {{ equipamento.nome }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+            <br>
+                <div class="campo">
+                <label for="recurso">Recurso</label>
+                    <select name="recurso" id="recurso_id">
+                    {% for recurso in recursos %}
+                        <option value="{{ recurso.nome }}" {% if recurso.nome == ordem_servico.recurso_nome %}selected{% endif %}>
+                        {{ recurso.nome }}</option>
+                    {% endfor %}
+                    </select>
+                </div>
+            <br>
+            <div class="campo">
+                <label for="categoria">Categoria</label>
+                <select id="categoria" name="categoria">
+                    <option value="Substituição" {% if ordem_servico.categoria == 'Substituição' %}selected{% endif %}>Substituição</option>
+                    <option value="Instalação" {% if ordem_servico.categoria == 'Instalação' %}selected{% endif %}>Instalação</option>
+                    <option value="Manutenção" {% if ordem_servico.categoria == 'Manutenção' %}selected{% endif %}>Manutenção</option>
+                </select>
+            </div>
+            <br>
             <div class="campo">
                 <label for="data_prazo">Prazo</label>
                 <input type="date" id="data_prazo" name="data_prazo" value="{{ ordem_servico.data_prazo }}" required>
