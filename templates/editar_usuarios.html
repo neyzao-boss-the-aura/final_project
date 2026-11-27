@@ -7,15 +7,15 @@
             <label for="papel">Papel</label>
             <select id="papel" name="papel">
                 <option value="Administrador" {% if usuario.papel == 'Administrador' %}selected{% endif %}>Administrador</option>
-                <option value="Tecnico" {% if usuario.papel == 'Tecnico' %}selected{% endif %}>Técnico</option>
-                <option value="Funcionario" {% if usuario.papel == 'Funcionario' %}selected{% endif %}>Funcionário</option>
+                <option value="Técnico" {% if usuario.papel == 'Tecnico' %}selected{% endif %}>Técnico</option>
+                <option value="Funcionário" {% if usuario.papel == 'Funcionario' %}selected{% endif %}>Funcionário</option>
                 <option value="Visitante" {% if usuario.papel == 'Visitante' %}selected{% endif %}>Visitante</option>
             </select>
             <br>
 
-                <button type="submit" class="botao_cadastros">Salvar Alterações</button>
+                <button type="submit" class="botao_cadastros">ㅤSalvarㅤ</button>
                 <div class="botao3">
-                    <a href="{{ url_for('listar_usuarios') }}" class="botao3">Cancelar</a>
+                    <a href="{{ url_for('listar_usuarios') }}" class="botao3">ㅤCancelarㅤ</a>
                 </div>
 
         </form>

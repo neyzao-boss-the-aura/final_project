@@ -239,10 +239,11 @@ th {
     display: flex;
     flex-direction: row;
     justify-content: flex-end;
+    align-items: center;
 }
 
 .botao3 a {
-    width: 100px;
+    width: 110px;
     height: 30px;
     background-color: white;
     border-radius: 5px;
@@ -293,8 +294,8 @@ button  {
 }
 
 .botao_cadastros a {
-    width: 100px;
-    height: 30px;
+    width: auto;
+    height: auto;
     background-color: #b81414;
     border-radius: 5px;
     border: darkred;
