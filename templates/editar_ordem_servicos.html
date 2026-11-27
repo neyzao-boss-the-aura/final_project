@@ -16,69 +16,79 @@
                     {% endfor %}
                     </select>
                 </div>
-            <br>
-            <div class="campo">
-                <label for="prioridade">Prioridade</label>
-                <select id="prioridade" name="prioridade">
-                    <option value="Alta" {% if ordem_servico.prioridade == 'Alta' %}selected{% endif %}>Alta</option>
-                    <option value="Média" {% if ordem_servico.prioridade == 'Média' %}selected{% endif %}>Média</option>
-                    <option value="Baixa" {% if ordem_servico.prioridade == 'Baixa' %}selected{% endif %}>Baixa</option>
-                </select>
-            </div>
-            <br>
-            <div class="campo">
-                <label for="estado">Status</label>
-                <select id="estado" name="estado">
-                    <option value="Concluído" {% if ordem_servico.estado == 'Concluído' %}selected{% endif %}>Concluído</option>
-                    <option value="Em processo" {% if ordem_servico.estado == 'Em processo' %}selected{% endif %}>Em processo</option>
-                    <option value="Não iniciado" {% if ordem_servico.estado == 'Não iniciado' %}selected{% endif %}>Não iniciado</option>
-                </select>
-            </div>
-            <br>
+                <br>
                 <div class="campo">
-                <label for="equipamento">Equipamento</label>
-                    <select name="equipamento" id="equipamento_id">
-                    {% for equipamento in equipamentos %}
-                        <option value="{{ equipamento.nome }}" {% if equipamento.nome == ordem_servico.equipamento_nome %}selected{% endif %}>
-                        {{ equipamento.nome }}</option>
+                <label for="executor">Executor</label>
+                    <select name="executor" id="executor_id">
+                    {% for usuario in usuarios %}
+                        <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
+                        {{ usuario.nome }}</option>
                     {% endfor %}
                     </select>
                 </div>
-            <br>
+                <br>
                 <div class="campo">
-                <label for="recurso">Recurso</label>
-                    <select name="recurso" id="recurso_id">
-                    {% for recurso in recursos %}
-                        <option value="{{ recurso.nome }}" {% if recurso.nome == ordem_servico.recurso_nome %}selected{% endif %}>
-                        {{ recurso.nome }}</option>
-                    {% endfor %}
+                    <label for="prioridade">Prioridade</label>
+                    <select id="prioridade" name="prioridade">
+                        <option value="Alta" {% if ordem_servico.prioridade == 'Alta' %}selected{% endif %}>Alta</option>
+                        <option value="Média" {% if ordem_servico.prioridade == 'Média' %}selected{% endif %}>Média</option>
+                        <option value="Baixa" {% if ordem_servico.prioridade == 'Baixa' %}selected{% endif %}>Baixa</option>
                     </select>
                 </div>
-            <br>
-            <div class="campo">
-                <label for="categoria">Categoria</label>
-                <select id="categoria" name="categoria">
-                    <option value="Substituição" {% if ordem_servico.categoria == 'Substituição' %}selected{% endif %}>Substituição</option>
-                    <option value="Instalação" {% if ordem_servico.categoria == 'Instalação' %}selected{% endif %}>Instalação</option>
-                    <option value="Manutenção" {% if ordem_servico.categoria == 'Manutenção' %}selected{% endif %}>Manutenção</option>
-                </select>
+                <br>
+                <div class="campo">
+                    <label for="estado">Status</label>
+                    <select id="estado" name="estado">
+                        <option value="Concluído" {% if ordem_servico.estado == 'Concluído' %}selected{% endif %}>Concluído</option>
+                        <option value="Em processo" {% if ordem_servico.estado == 'Em processo' %}selected{% endif %}>Em processo</option>
+                        <option value="Não iniciado" {% if ordem_servico.estado == 'Não iniciado' %}selected{% endif %}>Não iniciado</option>
+                    </select>
+                </div>
+                <br>
+                    <div class="campo">
+                    <label for="equipamento">Equipamento</label>
+                        <select name="equipamento" id="equipamento_id">
+                        {% for equipamento in equipamentos %}
+                            <option value="{{ equipamento.nome }}" {% if equipamento.nome == ordem_servico.equipamento_nome %}selected{% endif %}>
+                            {{ equipamento.nome }}</option>
+                        {% endfor %}
+                        </select>
+                    </div>
+                <br>
+                    <div class="campo">
+                    <label for="recurso">Recurso</label>
+                        <select name="recurso" id="recurso_id">
+                        {% for recurso in recursos %}
+                            <option value="{{ recurso.nome }}" {% if recurso.nome == ordem_servico.recurso_nome %}selected{% endif %}>
+                            {{ recurso.nome }}</option>
+                        {% endfor %}
+                        </select>
+                    </div>
+                <br>
+                <div class="campo">
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" name="categoria">
+                        <option value="Substituição" {% if ordem_servico.categoria == 'Substituição' %}selected{% endif %}>Substituição</option>
+                        <option value="Instalação" {% if ordem_servico.categoria == 'Instalação' %}selected{% endif %}>Instalação</option>
+                        <option value="Manutenção" {% if ordem_servico.categoria == 'Manutenção' %}selected{% endif %}>Manutenção</option>
+                    </select>
+                </div>
+                <br>
+                <div class="campo">
+                    <label for="data_prazo">Prazo</label>
+                    <input type="date" id="data_prazo" name="data_prazo" value="{{ ordem_servico.data_prazo }}" required>
+                </div>
+                <br>
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <input type="text" id="descricao" name="descricao" value="{{ ordem_servico.descricao }}">
+                </div>
             </div>
             <br>
-            <div class="campo">
-                <label for="data_prazo">Prazo</label>
-                <input type="date" id="data_prazo" name="data_prazo" value="{{ ordem_servico.data_prazo }}" required>
+            <div class="acoes-form">
+                <button type="submit" class="botao">Salvar Alterações</button>
+                <a href="{{ url_for('listar_ordem_servicos') }}" class="botao botao-secundario">Cancelar</a>
             </div>
-            <br>
-            <div class="campo">
-                <label for="descricao">Descrição</label>
-                <input type="text" id="descricao" name="descricao" value="{{ ordem_servico.descricao }}">
-            </div>
-        </div>
-        <br>
-        <div class="acoes-form">
-            <button type="submit" class="botao">Salvar Alterações</button>
-            <a href="{{ url_for('listar_ordem_servicos') }}" class="botao botao-secundario">Cancelar</a>
-        </div>
     </form>
 </section>
 {% endblock conteudo %}

@@ -164,7 +164,7 @@ def editar_usuario(id_usuario):
         if not papel:
             flash("PREENCHA O PAPEL", "error")
         if usuario.id == current_user.id:
-            flash('VOCÊ NÃO PODE ALTERAR SEU PAPEL ', 'error')
+            flash('VOCÊ NÃO PODE ALTERAR SEU PAPEL DE ADM GERAL', 'error')
             return redirect(url_for('listar_usuarios'))
         else:
             flash("PAPEL DO USUÁRIO ATUALIZADO", "success")
@@ -200,34 +200,6 @@ def novo_equipamento():
     print(equipamentos_lista)
     return render_template("novo_equipamento.html", equipamentos=equipamentos_lista)
 
-@app.route("/equipamentos/<id_equipamento>", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico")
-def editar_equipamento(id_equipamento):
-    #Buscar o jogador no banco
-    equipamento = tabela_equipamentos.select_um_equipamento(id_equipamento)
-    #Salvar as alterações
-    if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
-        quantidade = request.form.get("quantidade") or None
-        nota_usuario = request.form.get("nota_usuario", "").strip()
-
-        # 2- Verificar se foi digitado
-        if not nome:
-            flash("Preencha o nome", "error")
-        elif not quantidade:
-            flash("Preencha a quantidade", "error")
-        elif not nota_usuario:
-            flash("Preencha a nota do usuário", "error")
-        else:
-            equipamento.nome = nome
-            equipamento.quantidade = quantidade
-            equipamento.nota_usuario = nota_usuario
-            db_session.commit()
-
-    #Carregar as informações
-    equipamentos = tabela_equipamentos.select_todos_equipamentos()
-    return render_template("listar_equipamentos.html", equipamentos=equipamentos, editar = editar_equipamento)
-
 @app.route("/recurso/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Tecnico")
 def novo_recurso():
@@ -256,39 +228,12 @@ def novo_recurso():
     print(recursos)
     return render_template("novo_recurso.html", novo_recurso=recursos, usuarios=usuarios)
 
-@app.route("/recursos/<id_recurso>", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico")
-def editar_recurso(id_recurso):
-    #Buscar o jogador no banco
-    recurso = tabela_recurso.select_um_recurso(id_recurso)
-    #Salvar as alterações
-    if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
-        responsavel = request.form.get("responsavel") or None
-        descricao = request.form.get("descricao", "").strip()
-
-        # 2- Verificar se foi digitado
-        if not nome:
-            flash("Preencha o nome", "error")
-        elif not responsavel:
-            flash("Preencha o responsável", "error")
-        elif not descricao:
-            flash("Preencha a descrição", "error")
-        else:
-            recurso.nome = nome
-            recurso.responsavel = responsavel
-            recurso.descricao = descricao
-            db_session.commit()
-
-    #Carregar as informações
-    recursos = tabela_recurso.select_todos_recursos()
-    return render_template("listar_recursos.html", recursos=recursos, editar = editar_recurso)
-
 @app.route("/ordem_servicos/nova", methods=["GET", "POST"])
 @roles_required("Administrador", "Tecnico", "Funcionario")
 def nova_ordem_servicos():
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
+        executor = request.form.get("executor", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
         recurso = request.form.get("recurso", "").strip()
@@ -299,6 +244,8 @@ def nova_ordem_servicos():
         if not responsavel:
             flash('Por favor, insira o nome do responsável', 'error')
             return redirect(url_for("nova_ordem_servicos"))
+        if not executor:
+            flash('Por favor, selecione o executor da Ordem', 'error')
         if not prioridade:
             flash('Por favor, insira a prioridade', 'error')
             return redirect(url_for("nova_ordem_servicos"))
@@ -319,7 +266,7 @@ def nova_ordem_servicos():
             return redirect(url_for("nova_ordem_servicos"))
 
         else:
-            tabela_servico.salvar(responsavel=responsavel,
+            tabela_servico.salvar(responsavel=responsavel, executor=executor,
                                   prioridade=prioridade, estado=estado,
                                   recurso=recurso, equipamento=equipamento,
                                   data_prazo=data_prazo, descricao=descricao)
@@ -344,6 +291,7 @@ def editar_ordem_servicos(id_ordem_servico):
     #Salvar as alterações
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
+        executor = request.form.get("executor", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
         recurso = request.form.get("recurso", "").strip()
@@ -354,6 +302,8 @@ def editar_ordem_servicos(id_ordem_servico):
         # 2- Verificar se foi digitado
         if not responsavel:
             flash('Por favor, selecione o nome do responsável', 'error')
+        if not executor:
+            flash('Por favor, selecione o nome do executor', 'error')
         if not prioridade:
             flash('Por favor, selecione a prioridade', 'error')
         if not estado:
@@ -368,12 +318,14 @@ def editar_ordem_servicos(id_ordem_servico):
             flash('Por favor, digite a descrição da OS', 'error')
         else:
             ordem_servico.responsavel = responsavel
+            ordem_servico.executor = executor
             ordem_servico.prioridade = prioridade
             ordem_servico.estado = estado
             ordem_servico.recurso = recurso
             ordem_servico.equipamento = equipamento
             ordem_servico.data_prazo = data_prazo
             ordem_servico.descricao = descricao
+            flash("ORDEM DE SERVIÇO ATUALIZADA COM SUCESSO", "success")
             db_session.commit()
 
     #Carregar as informações

@@ -16,11 +16,11 @@ def select_todos_ordem():
     ordens = db_session.execute(ordens_sql).scalars().all()
     return ordens
 
-def salvar( responsavel, prioridade, estado, recurso, equipamento, data_prazo, descricao):
+def salvar( responsavel, executor, prioridade, estado, recurso, equipamento, data_prazo, descricao):
     # 3- Salvar no banco
     try:
         nova_ordem = Ordem(
-            responsavel=responsavel,
+            responsavel=responsavel, executor=executor,
             prioridade=prioridade, estado=estado, recurso=recurso, equipamento=equipamento,
             data_prazo=data_prazo, descricao=descricao)
         db_session.add(nova_ordem)

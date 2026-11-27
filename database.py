@@ -30,11 +30,12 @@ class Ordem(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     responsavel = Column(String(50))
+    executor = Column(String(50))
     prioridade = Column(String(50))
     estado = Column(String(50))
     recurso = Column(String(50))
     equipamento = Column(String(50))
-    data_abertura = Column(DateTime, server_default=func.now())
+    data_abertura = Column(Date, default=date.today)
     data_prazo = Column(Date)
     descricao = Column(String(350))
 

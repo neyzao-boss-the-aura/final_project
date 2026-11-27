@@ -1,21 +1,21 @@
 {% extends 'base.html' %}
 {% block conteudo %}
-    {% if request.endpoint == 'novo_equipamento' or request.endpoint == 'editar_equipamento '%}
+    {% if request.endpoint == 'novo_equipamento' %}
     <section class="painel formulario">
         <div class="titulos_cadastros">
             Cadastro de Equipamento
         </div>
-        <form method="POST" action="{{ url_for('novo_equipamento', id_equipamento=editar.id) if editar else url_for('novo_equipamento') }}">
+        <form method="POST" action="{{ url_for('novo_equipamento')}}">
                     <label for="nome">Nome</label>
-                    <input type="text" id="nome" name="nome" value="{{ editar.nome if editar else ''}}">
+                    <input type="text" id="nome" name="nome">
                     <br>
 
                     <label for="quantidade">Quantidade</label>
-                    <input type="number" id="quantidade" name="quantidade" value="{{ editar.quantidade if editar else ''}}">
+                    <input type="number" id="quantidade" name="quantidade">
                     <br>
 
                     <label for="nota_usuario">Nota do Usuário</label>
-                    <textarea name="nota_usuario" id="nota_usuario" value="{{ editar.nota_usuario if editar else ''}}" rows="10" cols="10"> </textarea>
+                    <textarea name="nota_usuario" id="nota_usuario" rows="10" cols="10"></textarea>
                     <br>
 
                     <button type="submit" class="botao_cadastros"> Cadastrar </button>

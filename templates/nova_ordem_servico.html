@@ -10,7 +10,21 @@
                     <label for="responsavel">Responsável da OS</label>
                     <select id="responsavel" name="responsavel" required>
                         {% for usuario in usuarios %}
+                            {% if not usuario.papel == 'Visitante' %}
                             <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                    <br>
+
+                    <label for="executor">Executor da OS</label>
+                    <select id="executor" name="executor" required>
+                        {% for usuario in usuarios %}
+                            {% if not usuario.papel == 'Funcionario' %}
+                                {% if not usuario.papel == 'Visitante' %}
+                                <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
+                                {% endif %}
+                            {% endif %}
                         {% endfor %}
                     </select>
                     <br>

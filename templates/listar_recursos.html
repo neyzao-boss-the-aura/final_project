@@ -20,7 +20,6 @@
                         <th> Nome </th>
                         <th> Responsável </th>
                         <th> Descrição </th>
-                        <th> Ações </th>
                     </tr>
                 </thead>
                     <tbody>
@@ -29,12 +28,7 @@
                                 <td>{{ recurso.id }}</td>
                                 <td>{{ recurso.nome }}</td>
                                 <td>{{ recurso.responsavel }}</td>
-                                <td>{{ recurso.descricao }}</td>
-                                <td>
-                                    <div class="editar">
-                                        <a href="{{ url_for('editar_recurso', id_recurso=recurso.id) }}">ㅤEditarㅤ</a>
-                                    </div>
-                                </td>
+                                <td>{{ "..." }}</td>
                             </tr>
                         {% endfor %}
                     </tbody>

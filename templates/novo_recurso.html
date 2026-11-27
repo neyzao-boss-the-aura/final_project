@@ -14,7 +14,11 @@
                     <label for="responsavel">Responsável</label>
                         <select id="responsavel" name="responsavel" required>
                             {% for usuario in usuarios %}
-                                <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
+                                {% if not usuario.papel == 'Visitante' %}
+                                    {% if not usuario.papel == 'Funcionario' %}
+                                    <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
+                                    {% endif %}
+                                {% endif %}
                             {% endfor %}
                         </select>
                     <br>
