@@ -28,7 +28,7 @@
                         {%for ordem_servico in ordem_servicos%}
                             <tr>
                                 <td>{{ ordem_servico.id }}</td>
-                                <td>{{ ordem_servico.usuario.nome }}</td>
+                                <td>{{ ordem_servico.responsavel }}</td>
                                 <td>{{ ordem_servico.prioridade }}</td>
                                 <td>{{ ordem_servico.estado }}</td>
                                 <td>{{ ordem_servico.data_abertura }}</td>

@@ -163,6 +163,9 @@ def editar_usuario(id_usuario):
         # 2- Verificar se foi digitado
         if not papel:
             flash("PREENCHA O PAPEL", "error")
+        if usuario.id == current_user.id:
+            flash('VOCÊ NÃO PODE ALTERAR SEU PAPEL ', 'error')
+            return redirect(url_for('listar_usuarios'))
         else:
             flash("PAPEL DO USUÁRIO ATUALIZADO", "success")
             usuario.papel = papel
@@ -369,82 +372,6 @@ def editar_ordem_servicos(id_ordem_servico):
     #Carregar as informações
     ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("listar_ordem_servicos.html", ordem_servicos=ordem_servicos, editar = editar_ordem_servicos)
-
-@app.route("/funcionario/novo", methods=["GET", "POST"])
-#@roles_required("Administrador")
-def novo_funcionario():
-    if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
-        email = request.form.get("email", "").strip()
-        telefone = request.form.get("telefone", "").strip()
-        endereco = request.form.get("endereco", "").strip()
-        contratado_em = request.form.get("contratado_em", "").strip()
-        estado = request.form.get("estado", "").strip()
-
-        if not nome:
-            flash('Por favor, digite o nome do funcionário', 'error')
-            return redirect(url_for("novo_funcionario"))
-        if not email:
-            flash('Por favor, digite o e-mail', 'error')
-            return redirect(url_for("novo_funcionario"))
-        if not telefone:
-            flash('Por favor, insira o telefone', 'error')
-            return redirect(url_for("novo_funcionario"))
-        if not endereco:
-            flash('Por favor, insira o endereço', 'error')
-            return redirect(url_for("novo_funcionario"))
-        if not contratado_em:
-            flash('Por favor, insira a data do contrato', 'error')
-            return redirect(url_for("novo_funcionario"))
-        if not estado:
-            flash('Por favor, selecione o status', 'error')
-            return redirect(url_for("novo_funcionario"))
-
-        tabela_funcionario.salvar(nome=nome, email=email, telefone=telefone, endereco=endereco, contratado_em=contratado_em, estado=estado)
-        return redirect(url_for("novo_funcionario"))
-
-    funcionarios = tabela_funcionario.select_todos_funcionario()
-    print(funcionarios)
-    return render_template("novo_funcionario.html", funcionarios=funcionarios)
-
-@app.route("/funcionarios/<id_funcionario>", methods=["GET", "POST"])
-#@roles_required("Administrador", "")
-def editar_funcionarios(id_funcionario):
-    #Buscar o jogador no banco
-    funcionario = tabela_funcionario.select_um_funcionario(id_funcionario)
-    #Salvar as alterações
-    if request.method == "POST":
-        nome = request.form.get("nome", "").strip()
-        email = request.form.get("email", "").strip()
-        telefone = request.form.get("telefone", "").strip()
-        endereco = request.form.get("endereco", "").strip()
-        contratado_em = request.form.get("contratado_em", "").strip()
-        estado = request.form.get("estado", "").strip()
-
-        if not nome:
-            flash('Por favor, insira o nome', 'error')
-        if not email:
-            flash('Por favor, insira o e-mail', 'error')
-        if not telefone:
-            flash('Por favor, insira o telefone', 'error')
-        if not endereco:
-            flash('Por favor, insira o endereço', 'error')
-        if not contratado_em:
-            flash('Por favor, insira a data do contrato', 'error')
-        if not estado:
-            flash('Por favor, selecione o status', 'error')
-        else:
-            funcionario.nome = nome
-            funcionario.email = email
-            funcionario.telefone = telefone
-            funcionario.endereco = endereco
-            funcionario.contratado_em = contratado_em
-            funcionario.estado = estado
-            db_session.commit()
-
-    #Carregar as informações
-    funcionarios = tabela_funcionario.select_todos_funcionario()
-    return render_template("listar_funcionarios.html", funcionarios=funcionarios, editar = editar_funcionarios)
 
 if __name__ == "__main__":
     app.run(debug=True)

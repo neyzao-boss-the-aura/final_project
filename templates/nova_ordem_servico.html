@@ -10,7 +10,7 @@
                     <label for="responsavel">Responsável da OS</label>
                     <select id="responsavel" name="responsavel" required>
                         {% for usuario in usuarios %}
-                            <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
+                            <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
                         {% endfor %}
                     </select>
                     <br>
@@ -34,7 +34,7 @@
                     <label for="equipamento">Equipamento</label>
                     <select id="equipamento" name="equipamento" required>
                         {% for equipamento in equipamentos %}
-                            <option value="{{ equipamento.id }}">{{ equipamento.nome }}</option>
+                            <option value="{{ equipamento.nome }}">{{ equipamento.nome }}</option>
                         {% endfor %}
                     </select>
                     <br>
@@ -42,7 +42,7 @@
                     <label for="recurso">Recurso </label>
                     <select id="recurso" name="recurso" required>
                         {% for recurso in recursos %}
-                            <option value="{{ recurso.id }}">{{ recurso.nome }}</option>
+                            <option value="{{ recurso.nome }}">{{ recurso.nome }}</option>
                         {% endfor %}
                     </select>
 
