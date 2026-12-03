@@ -2,12 +2,12 @@
 {% block titulo %}{{ 'Registro' if registro else 'Login' }}{% endblock %}
 
 {% block conteudo %}
-<div class="titulo_prin">
+
+<section class="painel formulario">
     <div class="titulo_login">
         <h2><span>Bem vindo (a)!</span></h2>
         <p>Faça seu Login. Caso não tenha uma conta já registrada, cadastre-se hoje na GEMS!</p>
     </div>
-   <section class="painel formulario">
             {% if registro %}
                 <form method="POST" action="{{ url_for('registro') }}">
                     <h3>Criar Conta</h3>

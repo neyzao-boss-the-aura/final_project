@@ -32,7 +32,8 @@ h2 {
 }
 
 h2 span {
-  background-color: #dfb59f;
+    color: white;
+  background-color: #bd0000;
   padding: 0 12px;
   border-radius: 12px;
   box-decoration-break: clone;
@@ -387,4 +388,20 @@ p {
     justify-content: center;
     align-items: center;
     padding: 15px;
+}
+
+.card-login .mensagem {
+  margin: 0 0 12px;
+  padding: 10px;
+  border-radius: 8px;
+  background: #fff;
+  color: #b51212;
+}
+
+.flash_login {
+    height: 20px;
+    width: 160px;
+    background-color: #dfb59f;
+    color: black;
+    border-radius: 10px;
 }
