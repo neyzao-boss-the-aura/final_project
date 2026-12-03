@@ -12,7 +12,7 @@
                     <select name="responsavel" id="responsavel_id">
                     {% for usuario in usuarios %}
                         {% if not usuario.papel == 'Visitante' %}
-                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
+                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.responsavel %}selected{% endif %}>
                         {{ usuario.nome }}</option>
                         {% endif %}
                     {% endfor %}
@@ -25,7 +25,7 @@
                     {% for usuario in usuarios %}
                         {% if not usuario.papel == 'Visitante' %}
                             {% if not usuario.papel == 'Funcionario' %}
-                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.usuario_nome %}selected{% endif %}>
+                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.executor %}selected{% endif %}>
                             {{ usuario.nome }}</option>
                             {% endif %}
                         {% endif %}
@@ -50,26 +50,7 @@
                         <option value="Não iniciado" {% if ordem_servico.estado == 'Não iniciado' %}selected{% endif %}>Não iniciado</option>
                     </select>
                 </div>
-                <br>
-                    <div class="campo">
-                    <label for="equipamento">Equipamento</label>
-                        <select name="equipamento" id="equipamento_id">
-                        {% for equipamento in equipamentos %}
-                            <option value="{{ equipamento.nome }}" {% if equipamento.nome == ordem_servico.equipamento_nome %}selected{% endif %}>
-                            {{ equipamento.nome }}</option>
-                        {% endfor %}
-                        </select>
-                    </div>
-                <br>
-                    <div class="campo">
-                    <label for="recurso">Recurso</label>
-                        <select name="recurso" id="recurso_id">
-                        {% for recurso in recursos %}
-                            <option value="{{ recurso.nome }}" {% if recurso.nome == ordem_servico.recurso_nome %}selected{% endif %}>
-                            {{ recurso.nome }}</option>
-                        {% endfor %}
-                        </select>
-                    </div>
+
                 <br>
                 <div class="campo">
                     <label for="categoria">Categoria</label>
