@@ -19,8 +19,8 @@
                         <th>Executor</th>
                         <th>Prioridade</th>
                         <th>Estado</th>
-                        <th>Data Abertura</th>
-                        <th>Data Prazo</th>
+                        <th>Data de Prazo</th>
+                        <th>Descrição</th>
                         <th>Ações</th>
                     </tr>
                 </thead>
@@ -32,8 +32,8 @@
                                 <td>{{ ordem_servico.executor }}</td>
                                 <td>{{ ordem_servico.prioridade }}</td>
                                 <td>{{ ordem_servico.estado }}</td>
-                                <td>{{ ordem_servico.data_abertura }}</td>
                                 <td>{{ ordem_servico.data_prazo }}</td>
+                                <td>{{ ordem_servico.descricao }}</td>
                                 <td>
                                     <div class="editar">
                                         <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">ㅤEditarㅤ</a>

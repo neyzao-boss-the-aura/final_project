@@ -33,8 +33,6 @@ class Ordem(Base):
     executor = Column(String(50))
     prioridade = Column(String(50))
     estado = Column(String(50))
-    recurso = Column(String(50))
-    equipamento = Column(String(50))
     data_abertura = Column(Date, default=date.today)
     data_prazo = Column(Date)
     descricao = Column(String(350))

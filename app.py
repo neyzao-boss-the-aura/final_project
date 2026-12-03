@@ -230,8 +230,6 @@ def nova_ordem_servicos():
         executor = request.form.get("executor", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
-        recurso = request.form.get("recurso", "").strip()
-        equipamento = request.form.get("equipamento", "").strip()
         data_prazo = request.form.get("data_prazo", "").strip()
         descricao = request.form.get("descricao", "").strip()
 
@@ -246,12 +244,6 @@ def nova_ordem_servicos():
         if not estado:
             flash('Por favor, selecione o status da Ordem de Serviço', 'error')
             return redirect(url_for("nova_ordem_servicos"))
-        if not recurso:
-            flash('Por favor, insira o recurso', 'error')
-            return redirect(url_for("nova_ordem_servicos"))
-        if not equipamento:
-            flash('Por favor, insira o equipamento', 'error')
-            return redirect(url_for("nova_ordem_servicos"))
         if not data_prazo:
             flash('Por favor, insira a data do prazo', 'error')
             return redirect(url_for("nova_ordem_servicos"))
@@ -262,7 +254,6 @@ def nova_ordem_servicos():
         else:
             tabela_servico.salvar(responsavel=responsavel, executor=executor,
                                   prioridade=prioridade, estado=estado,
-                                  recurso=recurso, equipamento=equipamento,
                                   data_prazo=data_prazo, descricao=descricao)
             db_session.commit()
             return redirect(url_for("nova_ordem_servicos"))
@@ -319,7 +310,7 @@ def editar_ordem_servicos(id_ordem_servico):
             ordem_servico.equipamento = equipamento
             ordem_servico.data_prazo = data_prazo
             ordem_servico.descricao = descricao
-            flash("ORDEM DE SERVIÇO ATUALIZADA COM SUCESSO", "success")
+            flash("Ordem de Serviço atualizada com sucesso", "success")
             db_session.commit()
 
     #Carregar as informações
