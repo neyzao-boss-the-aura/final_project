@@ -85,7 +85,7 @@ def logout():
 @app.route("/registro", methods=["GET", "POST"])
 def registro():
     if request.method == "POST":
-        nome = request.form.get("nome", "").capitalize()
+        nome = request.form.get("nome", "")
         email = request.form.get("email", "").strip()
         senha = request.form.get("senha", "").strip()
 
