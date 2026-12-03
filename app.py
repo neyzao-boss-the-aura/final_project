@@ -121,20 +121,20 @@ def registro():
         return render_template("login.html")
 
 @app.route("/equipamentos", methods=["GET", "POST"])
-@roles_required("Administrador", "Técnico", "Funcionário")
+@roles_required("Administrador", "Técnico")
 def listar_equipamentos():
     novo_equipamento = tabela_equipamentos.select_todos_equipamentos()
     print(novo_equipamento)
     return render_template("listar_equipamentos.html", equipamentos=novo_equipamento)
 
 @app.route("/usuarios", methods=["GET", "POST"])
-@roles_required("Administrador", "Técnico", "Funcionário")
+@roles_required("Administrador")
 def listar_usuarios():
     novo_usuario = tabela_usuario.select_todos_usuarios()
     return render_template("listar_usuarios.html", usuarios=novo_usuario)
 
 @app.route("/recursos", methods=["GET", "POST"])
-@roles_required("Administrador", "Técnico", "Funcionário")
+@roles_required("Administrador", "Técnico")
 def listar_recursos():
     novo_recurso = tabela_recurso.select_todos_recursos()
     return render_template("listar_recursos.html", recursos=novo_recurso)
