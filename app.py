@@ -107,7 +107,7 @@ def registro():
             novo_usuario.set_password(senha)
             db_session.add(novo_usuario)
             db_session.commit()
-            flash("Usuario cadastrado com sucesso", "success")
+            flash("Usuário cadastrado com sucesso", "success")
             return redirect(url_for('login'))
 
         except SQLAlchemyError as e:
@@ -121,26 +121,26 @@ def registro():
         return render_template("login.html")
 
 @app.route("/equipamentos", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico", "Funcionario")
+@roles_required("Administrador", "Técnico", "Funcionário")
 def listar_equipamentos():
     novo_equipamento = tabela_equipamentos.select_todos_equipamentos()
     print(novo_equipamento)
     return render_template("listar_equipamentos.html", equipamentos=novo_equipamento)
 
 @app.route("/usuarios", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico", "Funcionario")
+@roles_required("Administrador", "Técnico", "Funcionário")
 def listar_usuarios():
     novo_usuario = tabela_usuario.select_todos_usuarios()
     return render_template("listar_usuarios.html", usuarios=novo_usuario)
 
 @app.route("/recursos", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico", "Funcionario")
+@roles_required("Administrador", "Técnico", "Funcionário")
 def listar_recursos():
     novo_recurso = tabela_recurso.select_todos_recursos()
     return render_template("listar_recursos.html", recursos=novo_recurso)
 
 @app.route("/ordem_servicos", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico", "Funcionario")
+@roles_required("Administrador", "Técnico", "Funcionário")
 def listar_ordem_servicos():
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("listar_ordem_servicos.html", ordem_servicos=nova_ordem_servicos)
@@ -158,7 +158,7 @@ def editar_usuario(id_usuario):
         if not papel:
             flash("Preencha o papel", "error")
         if usuario.id == current_user.id:
-            flash('VOCÊ NÃO PODE ALTERAR SEU PAPEL DE ADM GERAL', 'error')
+            flash('Você não pode alterar seu papel de ADM geral', 'error')
             return redirect(url_for('listar_usuarios'))
         else:
             flash("Papel do usuário modificado com sucesso", "success")
@@ -170,7 +170,7 @@ def editar_usuario(id_usuario):
     return render_template("editar_usuarios.html", usuario=usuario, editar = editar_usuario)
 
 @app.route("/equipamento/novo", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico")
+@roles_required("Administrador", "Técnico")
 def novo_equipamento():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
@@ -195,7 +195,7 @@ def novo_equipamento():
     return render_template("novo_equipamento.html", equipamentos=equipamentos_lista)
 
 @app.route("/recurso/novo", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico")
+@roles_required("Administrador", "Técnico")
 def novo_recurso():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
@@ -223,7 +223,7 @@ def novo_recurso():
     return render_template("novo_recurso.html", novo_recurso=recursos, usuarios=usuarios)
 
 @app.route("/ordem_servicos/nova", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico", "Funcionario")
+@roles_required("Administrador", "Técnico", "Funcionário")
 def nova_ordem_servicos():
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
@@ -266,7 +266,7 @@ def nova_ordem_servicos():
     return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios, equipamentos=equipamentos, recursos=recursos)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
-@roles_required("Administrador", "Tecnico")
+@roles_required("Administrador", "Técnico")
 def editar_ordem_servicos(id_ordem_servico):
     #Buscar o jogador no banco
     ordem_servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
