@@ -34,10 +34,10 @@ h2 {
 
 h2 span {
     color: white;
-  background-color: #b81414;
-  padding: 0 12px;
-  border-radius: 12px;
-  box-decoration-break: clone;
+    background-color: #b81414;
+    padding: 0 12px;
+    border-radius: 12px;
+    box-decoration-break: clone;
 }
 
 main {
@@ -134,6 +134,7 @@ form input[type="textarea"] {
     text-decoration: none;
     margin-right: 70px;
     font-weight: bold;
+
 }
 
 .nav a::after {
@@ -410,29 +411,35 @@ p {
 /* CARTÕES DO HISTÓRICO */
 .cartoes {
     display: flex;
+    justify-content: center;
     gap: 16px;
     margin-bottom: 28px;
     flex-wrap: wrap;
 }
 
 .cartao {
-    background-color: var(--cor-painel);
-    border: 1px solid var(--cor-borda);
-    border-radius: 8px;
+    height: auto;
+    width: 120px;
+    background-color: #9b1b1f;
+    border-radius: 10px;
     padding: 20px 28px;
     min-width: 150px;
     text-align: center;
 }
 
-.cartao-valor {
-    font-size: 2rem;
+.cartao-numero_total {
+    font-size: 3rem;
     font-weight: bold;
-    color: var(--cor-primaria);
+    color: white;
 }
 
-.cartao-label {
-    color: var(--cor-texto-claro);
-    font-size: 0.85rem;
-    margin-top: 4px;
+.cartao-titulo {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+    font-size: 17px;
+    color: white;
+    font-weight: bold;
 }
 
