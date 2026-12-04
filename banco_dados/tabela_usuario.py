@@ -1,4 +1,4 @@
-from sqlalchemy import select
+from sqlalchemy import select, func
 
 from database import Usuario, db_session
 
@@ -16,3 +16,8 @@ def select_todos_usuarios():
     # 2- Executar o select
     usuarios = db_session.execute(usuarios_sql).scalars().all()
     return usuarios
+
+def select_quantidade_total():
+    usuarios_sql = select(func.count(Usuario.id))
+    qntd_total = db_session.execute(usuarios_sql).scalar()
+    return qntd_total

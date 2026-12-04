@@ -13,11 +13,15 @@
                 Gᴇᴍs Cᴏʀᴘ
             </div>
     </div>
-    {% if current_user.id %}
+    {% if current_user.papel == "Administrador" %}
     <div class="pai">
          <div class="nav">
                     <a href="{{ url_for('inicio') }}">
                     <span class="icone">🏠︎</span> Início
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}">
+                    <span class="icone">⌛︎</span> Histórico
                     </a>
 
                     <a href="{{ url_for('listar_equipamentos') }}">
@@ -38,7 +42,75 @@
              </div>
                 <div class="logout" >
                      <a href="{{ url_for('logout') }}">
-                         <span class="icone">⇨</span> Sairㅤ👤({{ current_user.nome }})
+                         <span class="icone">⇨</span> Sairㅤ👤({{ current_user.nome }} - {{ current_user.papel }})
+                     </a>
+                </div>
+    </div>
+    {% endif %}
+
+
+    {% if current_user.papel == "Técnico" %}
+    <div class="pai">
+         <div class="nav">
+                    <a href="{{ url_for('inicio') }}">
+                    <span class="icone">🏠︎</span> Início
+                    </a>
+
+                    <a href="{{ url_for('dashboard') }}">
+                    <span class="icone">⌛︎</span> Histórico
+                    </a>
+
+                    <a href="{{ url_for('listar_equipamentos') }}">
+                    <span class="icone">🛠</span> Equipamentos
+                    </a>
+
+                    <a href="{{ url_for('listar_recursos') }}">
+                    <span class="icone">⏣</span> Recursos
+                    </a>
+
+                    <a href="{{ url_for('listar_ordem_servicos') }}">
+                    <span class="icone">🗒</span> Ordens de Serviços
+                    </a>
+             </div>
+                <div class="logout" >
+                     <a href="{{ url_for('logout') }}">
+                         <span class="icone">⇨</span> Sairㅤ👤({{ current_user.nome }} - {{ current_user.papel }})
+                     </a>
+                </div>
+    </div>
+    {% endif %}
+
+
+    {% if current_user.papel == "Funcionário" %}
+    <div class="pai">
+         <div class="nav">
+                    <a href="{{ url_for('inicio') }}">
+                    <span class="icone">🏠︎</span> Início
+                    </a>
+
+                    <a href="{{ url_for('listar_ordem_servicos') }}">
+                    <span class="icone">🗒</span> Ordens de Serviços
+                    </a>
+             </div>
+                <div class="logout" >
+                     <a href="{{ url_for('logout') }}">
+                         <span class="icone">⇨</span> Sairㅤ👤({{ current_user.nome }} - {{ current_user.papel }})
+                     </a>
+                </div>
+    </div>
+    {% endif %}
+
+
+    {% if current_user.papel == "Visitante" %}
+    <div class="pai">
+         <div class="nav">
+                    <a href="{{ url_for('inicio') }}">
+                    <span class="icone">🏠︎</span> Início
+                    </a>
+             </div>
+                <div class="logout" >
+                     <a href="{{ url_for('logout') }}">
+                         <span class="icone">⇨</span> Sairㅤ👤({{ current_user.nome }} - {{ current_user.papel }})
                      </a>
                 </div>
     </div>
@@ -46,6 +118,16 @@
 
         <!-- CONTEÚDO -->
         <main class="conteudo">
+            {% with mensagens = get_flashed_messages(with_categories=true) %}
+                {% if mensagens %}
+                    <div class="flash-container">
+                        {% for categoria, mensagem in mensagens %}
+                            <div class="flash flash-{{ categoria }}">{{ mensagem }}</div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
             {% block conteudo %}
             {% endblock %}
         </main>

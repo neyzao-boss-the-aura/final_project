@@ -16,6 +16,11 @@ def select_todos_recursos():
     recursos = db_session.execute(recursos_sql).scalars().all()
     return recursos
 
+def select_quantidade_total():
+    recursos_sql = select(func.count(Recurso.id))
+    qntd_total = db_session.execute(recursos_sql).scalar()
+    return qntd_total
+
 def salvar(nome, responsavel, descricao):
     # 3- Salvar no banco
     try:

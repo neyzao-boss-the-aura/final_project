@@ -15,6 +15,11 @@ def select_todos_equipamentos():
     equipamentos = db_session.execute(equipamentos_sql).scalars().all()
     return equipamentos
 
+def select_quantidade_total():
+    equipamentos_sql = select(func.count(Equipamento.id))
+    qntd_total = db_session.execute(equipamentos_sql).scalar()
+    return qntd_total
+
 def salvar(nome, quantidade, nota_usuario):
     # 3- Salvar no banco
     try:

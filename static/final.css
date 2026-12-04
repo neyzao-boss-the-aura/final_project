@@ -15,7 +15,8 @@ body {
     width: auto;
     padding: 30px;
     background-image: url("/static/header2.png");
-    justify-content: flex-start;    font-weight: bolder;
+    justify-content: flex-start;
+    font-weight: bolder;
 }
 
 .titulo {
@@ -405,3 +406,33 @@ p {
     color: black;
     border-radius: 10px;
 }
+
+/* CARTÕES DO HISTÓRICO */
+.cartoes {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+}
+
+.cartao {
+    background-color: var(--cor-painel);
+    border: 1px solid var(--cor-borda);
+    border-radius: 8px;
+    padding: 20px 28px;
+    min-width: 150px;
+    text-align: center;
+}
+
+.cartao-valor {
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--cor-primaria);
+}
+
+.cartao-label {
+    color: var(--cor-texto-claro);
+    font-size: 0.85rem;
+    margin-top: 4px;
+}
+

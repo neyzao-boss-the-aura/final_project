@@ -16,6 +16,11 @@ def select_todos_ordem():
     ordens = db_session.execute(ordens_sql).scalars().all()
     return ordens
 
+def select_quantidade_total():
+    ordens_sql = select(func.count(Ordem.id))
+    qntd_total = db_session.execute(ordens_sql).scalar()
+    return qntd_total
+
 def salvar( responsavel, executor, prioridade, estado, data_prazo, descricao):
     # 3- Salvar no banco
     try:

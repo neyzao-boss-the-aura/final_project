@@ -120,6 +120,29 @@ def registro():
             return redirect (url_for("registro"))
         return render_template("login.html")
 
+@app.route("/dashboard", methods=["GET", "POST"])
+@login_required
+def dashboard():
+    # Buscar todos os equipamentos no banco (Select)
+    equipamentos = tabela_equipamentos.select_quantidade_total()
+
+    # Buscar todos os recursos no banco (Select)
+    recursos = tabela_recurso.select_quantidade_total()
+
+    # Buscar todas as OS no banco (Select)
+    ordens = tabela_servico.select_quantidade_total()
+
+    # Buscar todos os usuários no banco (Select)
+    usuarios = tabela_usuario.select_quantidade_total()
+
+    return render_template(
+        "dashboard.html",
+        total_equipamentos=equipamentos,
+        total_recursos=recursos,
+        total_servicos=ordens,
+        total_usuarios=usuarios
+    )
+
 @app.route("/equipamentos", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def listar_equipamentos():
@@ -271,16 +294,12 @@ def editar_ordem_servicos(id_ordem_servico):
     #Buscar o jogador no banco
     ordem_servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
     usuarios = tabela_usuario.select_todos_usuarios()
-    equipamentos = tabela_equipamentos.select_todos_equipamentos()
-    recursos = tabela_recurso.select_todos_recursos()
     #Salvar as alterações
     if request.method == "POST":
         responsavel = request.form.get("responsavel", "").strip()
         executor = request.form.get("executor", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
-        recurso = request.form.get("recurso", "").strip()
-        equipamento = request.form.get("equipamento", "").strip()
         data_prazo = request.form.get("data_prazo", "").strip()
         descricao = request.form.get("descricao", "").strip()
 
@@ -293,10 +312,6 @@ def editar_ordem_servicos(id_ordem_servico):
             flash('Por favor, selecione a prioridade', 'error')
         if not estado:
             flash('Por favor, selecione o status da OS', 'error')
-        if not recurso:
-            flash('Por favor, selecione o recurso', 'error')
-        if not equipamento:
-            flash('Por favor, selecione o equipamento', 'error')
         if not data_prazo:
             flash('Por favor, selecione a data do prazo', 'error')
         if not descricao:
@@ -306,8 +321,6 @@ def editar_ordem_servicos(id_ordem_servico):
             ordem_servico.executor = executor
             ordem_servico.prioridade = prioridade
             ordem_servico.estado = estado
-            ordem_servico.recurso = recurso
-            ordem_servico.equipamento = equipamento
             ordem_servico.data_prazo = data_prazo
             ordem_servico.descricao = descricao
             flash("Ordem de Serviço atualizada com sucesso", "success")
@@ -316,8 +329,7 @@ def editar_ordem_servicos(id_ordem_servico):
     #Carregar as informações
     #ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico,
-                           usuarios=usuarios, equipamentos=equipamentos,
-                           recursos=recursos, editar=editar_ordem_servicos)
+                           usuarios=usuarios, editar=editar_ordem_servicos)
 
 if __name__ == "__main__":
     app.run(debug=True)

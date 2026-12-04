@@ -21,7 +21,9 @@
                         <th>Estado</th>
                         <th>Data de Prazo</th>
                         <th>Descrição</th>
+                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
                         <th>Ações</th>
+                        {% endif %}
                     </tr>
                 </thead>
                     <tbody>
@@ -34,11 +36,13 @@
                                 <td>{{ ordem_servico.estado }}</td>
                                 <td>{{ ordem_servico.data_prazo }}</td>
                                 <td>{{ ordem_servico.descricao }}</td>
+                                {% if current_user.papel in ['Administrador', 'Técnico'] %}
                                 <td>
                                     <div class="editar1">
                                         <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">ㅤEditarㅤ</a>
                                     </div>
                                 </td>
+                                {% endif %}
                             </tr>
                         {% endfor %}
                     </tbody>
