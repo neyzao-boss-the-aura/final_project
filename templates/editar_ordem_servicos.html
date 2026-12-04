@@ -6,25 +6,13 @@
 
     <form method="POST" action="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">
         <div class="linha-campos">
-            <br>
-                <div class="campo">
-                <label for="responsavel">Responsável</label>
-                    <select name="responsavel" id="responsavel_id">
-                    {% for usuario in usuarios %}
-                        {% if not usuario.papel == 'Visitante' %}
-                            <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.responsavel %}selected{% endif %}>
-                        {{ usuario.nome }}</option>
-                        {% endif %}
-                    {% endfor %}
-                    </select>
-                </div>
                 <br>
                 <div class="campo">
                 <label for="executor">Executor</label>
                     <select name="executor" id="executor_id">
                     {% for usuario in usuarios %}
                         {% if not usuario.papel == 'Visitante' %}
-                            {% if not usuario.papel == 'Funcionario' %}
+                            {% if not usuario.papel == 'Funcionário' %}
                             <option value="{{ usuario.nome }}" {% if usuario.nome == ordem_servico.executor %}selected{% endif %}>
                             {{ usuario.nome }}</option>
                             {% endif %}
@@ -48,16 +36,6 @@
                         <option value="Concluído" {% if ordem_servico.estado == 'Concluído' %}selected{% endif %}>Concluído</option>
                         <option value="Em processo" {% if ordem_servico.estado == 'Em processo' %}selected{% endif %}>Em processo</option>
                         <option value="Não iniciado" {% if ordem_servico.estado == 'Não iniciado' %}selected{% endif %}>Não iniciado</option>
-                    </select>
-                </div>
-
-                <br>
-                <div class="campo">
-                    <label for="categoria">Categoria</label>
-                    <select id="categoria" name="categoria">
-                        <option value="Substituição" {% if ordem_servico.categoria == 'Substituição' %}selected{% endif %}>Substituição</option>
-                        <option value="Instalação" {% if ordem_servico.categoria == 'Instalação' %}selected{% endif %}>Instalação</option>
-                        <option value="Manutenção" {% if ordem_servico.categoria == 'Manutenção' %}selected{% endif %}>Manutenção</option>
                     </select>
                 </div>
                 <br>

@@ -5,20 +5,11 @@
     <section class="painel formulario">
         <h2><span>Cadastro de Ordem de Serviço</span></h2>
         <form method="POST" action="{{ url_for('nova_ordem_servicos') }}">
-                    <label for="responsavel">Responsável da OS</label>
-                    <select id="responsavel" name="responsavel" required>
-                        {% for usuario in usuarios %}
-                            {% if not usuario.papel == 'Visitante' %}
-                            <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
-                            {% endif %}
-                        {% endfor %}
-                    </select>
                     <br>
-
                     <label for="executor">Executor da OS</label>
                     <select id="executor" name="executor" required>
                         {% for usuario in usuarios %}
-                            {% if not usuario.papel == 'Funcionario' %}
+                            {% if not usuario.papel == 'Funcionário' %}
                                 {% if not usuario.papel == 'Visitante' %}
                                 <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
                                 {% endif %}
@@ -40,14 +31,6 @@
                         <option> Não iniciado </option>
                         <option> Em processo </option>
                         <option> Concluído </option>
-                    </select>
-                    <br>
-
-                    <label for="categoria">Categoria</label>
-                    <select id="categoria" name="categoria">
-                        <option> Substituição </option>
-                        <option> Instalação </option>
-                        <option> Manutenção </option>
                     </select>
                     <br>
 

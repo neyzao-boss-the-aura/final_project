@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+    <div class="botao4">
+    <a href="{{ url_for('listar_ordem_servicos') }}" >  Listar Ordens de Serviçoㅤ</a>
+    </div>
+    <section class="painel">
+        <h2><span>Detalhes das Ordens de Serviços Cadastradas</span></h2>
+        <br>
+
+        {% if ordem_servico %}
+            <table>
+    <!-- "thead" serve como cabeçalho e "tbody" como informação-->
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Responsável</th>
+                        <th>Executor</th>
+                        <th>Prioridade</th>
+                        <th>Estado</th>
+                        <th>Data de Abertura</th>
+                        <th>Data de Prazo</th>
+                        <th>Descrição</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                            <tr>
+                                <td>{{ ordem_servico.id }}</td>
+                                <td>{{ ordem_servico.responsavel }}</td>
+                                <td>{{ ordem_servico.executor }}</td>
+                                <td>{{ ordem_servico.prioridade }}</td>
+                                <td>{{ ordem_servico.estado }}</td>
+                                <td>{{ ordem_servico.data_abertura }}</td>
+                                <td>{{ ordem_servico.data_prazo }}</td>
+                                <td>{{ ordem_servico.descricao }}</td>
+                            </tr>
+                    </tbody>
+            </table>
+        {% else %}
+            <p> Nenhuma Ordem de Serviço Cadastrada ainda </p>
+        {% endif %}
+    </section>
+
+{% endblock conteudo %}

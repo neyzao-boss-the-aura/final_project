@@ -14,13 +14,14 @@
     <!-- "thead" serve como cabeçalho e "tbody" como informação-->
                 <thead>
                     <tr>
-                        <th>Id</th>
+                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
+                        <th>Info</th>
+                        {% endif %}
                         <th>Responsável</th>
                         <th>Executor</th>
                         <th>Prioridade</th>
                         <th>Estado</th>
                         <th>Data de Prazo</th>
-                        <th>Descrição</th>
                         {% if current_user.papel in ['Administrador', 'Técnico'] %}
                         <th>Ações</th>
                         {% endif %}
@@ -29,13 +30,18 @@
                     <tbody>
                         {%for ordem_servico in ordem_servicos%}
                             <tr>
-                                <td>{{ ordem_servico.id }}</td>
+                                {% if current_user.papel in ['Administrador', 'Técnico'] %}
+                                <td>
+                                    <div class="editar1">
+                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">Detalhes</a>
+                                    </div>
+                                </td>
+                                {% endif %}
                                 <td>{{ ordem_servico.responsavel }}</td>
                                 <td>{{ ordem_servico.executor }}</td>
                                 <td>{{ ordem_servico.prioridade }}</td>
                                 <td>{{ ordem_servico.estado }}</td>
                                 <td>{{ ordem_servico.data_prazo }}</td>
-                                <td>{{ ordem_servico.descricao }}</td>
                                 {% if current_user.papel in ['Administrador', 'Técnico'] %}
                                 <td>
                                     <div class="editar1">

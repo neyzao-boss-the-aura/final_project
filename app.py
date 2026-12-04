@@ -256,9 +256,6 @@ def nova_ordem_servicos():
         data_prazo = request.form.get("data_prazo", "").strip()
         descricao = request.form.get("descricao", "").strip()
 
-        if not responsavel:
-            flash('Por favor, insira o nome do responsável', 'error')
-            return redirect(url_for("nova_ordem_servicos"))
         if not executor:
             flash('Por favor, selecione o executor da Ordem', 'error')
         if not prioridade:
@@ -275,7 +272,7 @@ def nova_ordem_servicos():
             return redirect(url_for("nova_ordem_servicos"))
 
         else:
-            tabela_servico.salvar(responsavel=responsavel, executor=executor,
+            tabela_servico.salvar(responsavel=current_user.nome, executor=executor,
                                   prioridade=prioridade, estado=estado,
                                   data_prazo=data_prazo, descricao=descricao)
             db_session.commit()
@@ -283,10 +280,8 @@ def nova_ordem_servicos():
 
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
     usuarios = tabela_usuario.select_todos_usuarios()
-    equipamentos = tabela_equipamentos.select_todos_equipamentos()
-    recursos = tabela_recurso.select_todos_recursos()
 
-    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios, equipamentos=equipamentos, recursos=recursos)
+    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
@@ -296,7 +291,6 @@ def editar_ordem_servicos(id_ordem_servico):
     usuarios = tabela_usuario.select_todos_usuarios()
     #Salvar as alterações
     if request.method == "POST":
-        responsavel = request.form.get("responsavel", "").strip()
         executor = request.form.get("executor", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
@@ -304,8 +298,6 @@ def editar_ordem_servicos(id_ordem_servico):
         descricao = request.form.get("descricao", "").strip()
 
         # 2- Verificar se foi digitado
-        if not responsavel:
-            flash('Por favor, selecione o nome do responsável', 'error')
         if not executor:
             flash('Por favor, selecione o nome do executor', 'error')
         if not prioridade:
@@ -317,7 +309,6 @@ def editar_ordem_servicos(id_ordem_servico):
         if not descricao:
             flash('Por favor, digite a descrição da OS', 'error')
         else:
-            ordem_servico.responsavel = responsavel
             ordem_servico.executor = executor
             ordem_servico.prioridade = prioridade
             ordem_servico.estado = estado
@@ -330,6 +321,12 @@ def editar_ordem_servicos(id_ordem_servico):
     #ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico,
                            usuarios=usuarios, editar=editar_ordem_servicos)
+
+@app.route("/detalhes_os/<id_ordem_servico>", methods=["GET", "POST"])
+@roles_required("Administrador", "Técnico")
+def detalhes_os(id_ordem_servico):
+    detalhes_ordem = tabela_servico.select_um_ordem_servico(id_ordem_servico)
+    return render_template("detalhes_os.html", ordem_servico=detalhes_ordem)
 
 if __name__ == "__main__":
     app.run(debug=True)

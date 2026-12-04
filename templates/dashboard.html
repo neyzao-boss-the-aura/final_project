@@ -1,24 +1,24 @@
 {% extends "base.html" %}
 
 {% block conteudo %}
-    <h2><span>Histórico do Site</span></h2>
+    <h2><span>Dashboard</span></h2>
 
     <div class="cartoes">
         <div class="cartao">
-            <div class="cartao-valor">{{ total_equipamentos }}</div>
-            <div class="cartao-label">Equipamentos</div>
+            <div class="cartao-numero_total">{{ total_equipamentos }}</div>
+            <div class="cartao-titulo">Equipamentos</div>
         </div>
         <div class="cartao">
-            <div class="cartao-valor">{{ total_recursos }}</div>
-            <div class="cartao-label">Recursos</div>
+            <div class="cartao-numero_total">{{ total_recursos }}</div>
+            <div class="cartao-titulo">Recursos</div>
         </div>
         <div class="cartao">
-            <div class="cartao-valor">{{ total_servicos }}</div>
-            <div class="cartao-label">Serviços</div>
+            <div class="cartao-numero_total">{{ total_servicos }}</div>
+            <div class="cartao-titulo">Serviços</div>
         </div>
         <div class="cartao">
-            <div class="cartao-valor">{{ total_usuarios }}</div>
-            <div class="cartao-label">Usuários</div>
+            <div class="cartao-numero_total">{{ total_usuarios }}</div>
+            <div class="cartao-titulo">Usuários</div>
         </div>
     </div>
 
