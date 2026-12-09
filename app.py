@@ -217,6 +217,32 @@ def novo_equipamento():
     print(equipamentos_lista)
     return render_template("novo_equipamento.html", equipamentos=equipamentos_lista)
 
+@app.route("/equipamentos_editar/<id_equipamento>", methods=["GET", "POST"])
+@roles_required("Administrador")
+def editar_equipamentos(id_equipamento):
+    equipamento = tabela_equipamentos.select_um_equipamento(id_equipamento)
+
+    if request.method == "POST":
+        nome = request.form.get("nome", "").strip()
+        quantidade = request.form.get("quantidade", "").strip()
+        nota_usuario = request.form.get("nota_usuario", "").strip()
+
+        if not nome:
+            flash('Por favor, selecione o nome do equipamento', 'error')
+        if not quantidade:
+            flash('Por favor, selecione a quantidade de equipamentos', 'error')
+        if not nota_usuario:
+            flash('Por favor, escreva a nota do usuário', 'error')
+        else:
+            equipamento.nome = nome
+            equipamento.quantidade = quantidade
+            equipamento.nota_usuario = nota_usuario
+            flash("Equipamento atualizado com sucesso", "success")
+            db_session.commit()
+
+    return render_template("editar_equipamentos.html",
+                           equipamento=equipamento, editar=editar_equipamentos)
+
 @app.route("/recurso/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def novo_recurso():
@@ -317,8 +343,6 @@ def editar_ordem_servicos(id_ordem_servico):
             flash("Ordem de Serviço atualizada com sucesso", "success")
             db_session.commit()
 
-    #Carregar as informações
-    #ordem_servicos = tabela_servico.select_todos_ordem()
     return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico,
                            usuarios=usuarios, editar=editar_ordem_servicos)
 

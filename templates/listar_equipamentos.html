@@ -16,6 +16,7 @@
                         <th>Nome</th>
                         <th>Quantidade</th>
                         <th>Nota do Usuário</th>
+                        <th>Ações</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -25,6 +26,11 @@
                             <td>{{ equipamento.nome }}</td>
                             <td>{{ equipamento.quantidade }}</td>
                             <td>{{ equipamento.nota_usuario }}</td>
+                            <td>
+                                    <div class="editar1">
+                                        <a href="{{ url_for('editar_equipamentos', id_equipamento=equipamento.id) }}">ㅤEditarㅤ</a>
+                                    </div>
+                                </td>
                         </tr>
                     {% endfor %}
                 </tbody>

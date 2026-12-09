@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<section class="painel formulario">
+    <h2><span>Editar Equipamento ({{ equipamento.id}}°)</span></h2>
+
+    <form method="POST" action="{{ url_for('editar_equipamentos', id_equipamento=equipamento.id) }}">
+        <div class="linha-campos">
+            <br>
+                <div class="campo">
+                    <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome" value="{{ equipamento.nome }}">
+                </div>
+            <br>
+                <div class="campo">
+                    <label for="quantidade">Quantidade</label>
+                    <input type="number" id="quantidade" name="quantidade" value="{{ equipamento.quantidade }}">
+                </div>
+            <br>
+                <div class="campo">
+                    <label for="nota_usuario">Nota do usuário</label>
+                    <input type="text" id="nota_usuario" name="nota_usuario" value="{{ equipamento.nota_usuario }}">
+                </div>
+            </div>
+            <br>
+            <div class="acoes-form">
+                <button type="submit" class="botao">Salvar Alterações</button>
+                <div class="botao3">
+                    <a href="{{ url_for('listar_equipamentosos') }}" class="botao botao-secundario">Cancelar</a>
+                </div>
+            </div>
+    </form>
+</section>
+{% endblock conteudo %}
