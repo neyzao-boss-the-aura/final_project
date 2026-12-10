@@ -16,10 +16,12 @@
             <div class="cartao-numero_total">{{ total_servicos }}</div>
             <div class="cartao-titulo">Serviços</div>
         </div>
+        {% if current_user.papel != "Técnico" %}
         <div class="cartao">
             <div class="cartao-numero_total">{{ total_usuarios }}</div>
             <div class="cartao-titulo">Usuários</div>
         </div>
+        {% endif %}
     </div>
 
 {% endblock %}

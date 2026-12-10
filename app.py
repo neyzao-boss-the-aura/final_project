@@ -165,7 +165,10 @@ def listar_recursos():
 @app.route("/ordem_servicos", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico", "Funcionário")
 def listar_ordem_servicos():
-    nova_ordem_servicos = tabela_servico.select_todos_ordem()
+    if current_user.papel == 'Administrador'or current_user.papel == 'Técnico':
+        nova_ordem_servicos = tabela_servico.select_todos_ordem()
+    else:
+        nova_ordem_servicos = tabela_servico.select_ordem_por_usuario(current_user.nome)
     return render_template("listar_ordem_servicos.html", ordem_servicos=nova_ordem_servicos)
 
 @app.route("/usuarios/<id_usuario>", methods=["GET", "POST"])
