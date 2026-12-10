@@ -276,7 +276,7 @@ def excluir_recurso(id_recurso):
         db_session.delete(recurso)
         db_session.commit()
 
-    return render_template("listar_recursos.html", recurso=recurso, excluir = excluir_recurso)
+    return render_template("listar_recursos.html", recurso=recurso, excluir=excluir_recurso)
 
 @app.route("/recurso/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
