@@ -32,8 +32,8 @@
                             <tr>
                                 {% if current_user.papel in ['Administrador', 'Técnico'] %}
                                 <td>
-                                    <div class="editar1">
-                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">Detalhes</a>
+                                    <div class="detalhes">
+                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">ㅤDetalhesㅤ</a>
                                     </div>
                                 </td>
                                 {% endif %}

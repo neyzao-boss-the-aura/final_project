@@ -358,6 +358,26 @@ p {
     align-items: center;
 }
 
+.detalhes {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.detalhes a {
+    width: 70px;
+    height: 25px;
+    background-color: #b81414;
+    border-radius: 5px;
+    border: darkred;
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
 .editar1 {
     display: flex;
     flex-direction: row;
