@@ -4,7 +4,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import aliased
 from sqlalchemy.sql.elements import or_
 
-from database import db_session, Ordem
+from database import db_session, Ordem, Usuario
 
 def select_todos_ordem():
     # Buscar todos as OS no banco
@@ -12,6 +12,16 @@ def select_todos_ordem():
 
     ordens_sql = select (Ordem)
 
+    # 2- Executar o select
+    ordens = db_session.execute(ordens_sql).scalars().all()
+    return ordens
+
+def select_ordem_por_usuario(nome_usuario):
+    # Buscar todos as OS no banco
+    # 1- Montar o select
+
+    ordens_sql = select (Ordem)
+    ordens_sql = select(Ordem).where(Ordem.responsavel == nome_usuario)
     # 2- Executar o select
     ordens = db_session.execute(ordens_sql).scalars().all()
     return ordens
