@@ -295,7 +295,6 @@ def novo_recurso():
         if not descricao:
             flash('Por favor, deixe uma nota de descrição', 'error')
             return redirect(url_for("novo_recurso"))
-
         else:
             tabela_recurso.salvar(nome=nome, responsavel=responsavel, descricao=descricao)
             db_session.commit()
@@ -305,6 +304,12 @@ def novo_recurso():
     usuarios = tabela_usuario.select_todos_usuarios()
     print(recursos)
     return render_template("novo_recurso.html", novo_recurso=recursos, usuarios=usuarios)
+
+@app.route("/recursos/<id_recurso>", methods=["GET", "POST"])
+@roles_required("Administrador", "Técnico")
+def editar_recursos(id_recurso):
+    # Buscar a ordem no banco
+    recurso = tabela_recurso.select_um_recurso(id_recurso)
 
 @app.route("/ordem_servicos/nova", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico", "Funcionário")
@@ -347,7 +352,7 @@ def nova_ordem_servicos():
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def editar_ordem_servicos(id_ordem_servico):
-    #Buscar o jogador no banco
+    #Buscar a ordem no banco
     ordem_servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
     usuarios = tabela_usuario.select_todos_usuarios()
     #Salvar as alterações

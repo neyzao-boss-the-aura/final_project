@@ -31,10 +31,9 @@
                                 <td>{{ recurso.responsavel }}</td>
                                 <td>{{ recurso.descricao }}</td>
                                 <td>
-
-                                <div class="editar1">
-                                    <a href="{{ url_for('excluir_recurso', id_recurso=recurso.id) }}">ㅤExcluirㅤ</a>
-                                </div>
+                                    <div class="editar1">
+                                        <a href="{{ url_for('listar_recursos', id_recurso=recurso.id) }}">ㅤEditarㅤ</a>
+                                    </div>
                                 </td>
                             </tr>
                         {% endfor %}

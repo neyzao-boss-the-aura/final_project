@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+<section class="painel formulario">
+    <h2><span>Editar Recurso ({{ recurso.id}}°)</span></h2>
+
+    <form method="POST" action="{{ url_for('editar_recursos', id_recurso=recurso.id) }}">
+        <div class="linha-campos">
+                <div class="campo">
+                <label for="nome">Nome</label>
+                    <input type="text" id="nome" name="nome">
+                </div>
+                <br>
+
+                <div class="campo">
+                    <label for="descricao">Descrição</label>
+                    <input type="text" id="descricao" name="descricao" value="{{ recurso.descricao }}">
+                </div>
+            </div>
+            <br>
+                    <div class="acoes-form">
+                <button type="submit" class="botao">Salvar Alterações</button>
+                <div class="botao3">
+                    <a href="{{ url_for('listar_recursos') }}" class="botao botao-secundario">Cancelar</a>
+                </div>
+            </div>
+    </form>
+</section>
+{% endblock conteudo %}
