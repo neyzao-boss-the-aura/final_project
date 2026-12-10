@@ -20,10 +20,10 @@ def select_quantidade_total():
     qntd_total = db_session.execute(equipamentos_sql).scalar()
     return qntd_total
 
-def salvar(nome, quantidade, nota_usuario):
+def salvar(nome, responsavel, quantidade, nota_usuario):
     # 3- Salvar no banco
     try:
-        novo_equipamento = Equipamento(nome=nome, quantidade=quantidade, nota_usuario=nota_usuario)
+        novo_equipamento = Equipamento(nome=nome, responsavel=responsavel, quantidade=quantidade, nota_usuario=nota_usuario)
         db_session.add(novo_equipamento)
         db_session.commit()
         flash("Equipamento criado com sucesso", "success")

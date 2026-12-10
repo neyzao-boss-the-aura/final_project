@@ -9,18 +9,6 @@
                     <input type="text" id="nome" name="nome">
                     <br>
 
-                    <label for="responsavel">Responsável</label>
-                        <select id="responsavel" name="responsavel" required>
-                            {% for usuario in usuarios %}
-                                {% if not usuario.papel == 'Visitante' %}
-                                    {% if not usuario.papel == 'Funcionario' %}
-                                    <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
-                                    {% endif %}
-                                {% endif %}
-                            {% endfor %}
-                        </select>
-                    <br>
-
                     <label for="descricao">Descrição</label>
                     <textarea name="descricao" id="descricao" value="{{ editar.descricao if editar else ''}}" rows="10" cols="30"> </textarea>
                     <br>

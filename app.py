@@ -211,6 +211,7 @@ def excluir_equipamento(id_equipamento):
 
     #return render_template("listar_equipamentos.html", equipamento=equipamento, excluir = excluir_equipamento)
     return redirect(url_for("listar_equipamentos", equipamento=equipamento, excluir = excluir_equipamento))
+
 @app.route("/equipamento/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def novo_equipamento():
@@ -229,7 +230,7 @@ def novo_equipamento():
             flash('Por favor, deixe uma nota do usuário', 'error')
             return redirect(url_for("novo_equipamento"))
 
-        tabela_equipamentos.salvar(nome=nome, quantidade=quantidade, nota_usuario=nota_usuario)
+        tabela_equipamentos.salvar(nome=nome, responsavel=current_user.nome, quantidade=quantidade, nota_usuario=nota_usuario)
         return redirect(url_for("novo_equipamento"))
 
     equipamentos_lista = tabela_equipamentos.select_todos_equipamentos()
@@ -278,25 +279,22 @@ def excluir_recurso(id_recurso):
 
     #return render_template("listar_recursos.html", recurso=recurso, excluir = excluir_recurso)
     return redirect(url_for("listar_recursos", recurso=recurso, excluir=excluir_recurso))
+
 @app.route("/recurso/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def novo_recurso():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
-        responsavel = request.form.get("responsavel", "").strip()
         descricao = request.form.get("descricao", "").strip()
 
         if not nome:
             flash('Por favor, insira o nome do recurso', 'error')
             return redirect(url_for("novo_recurso"))
-        if not responsavel:
-            flash('Por favor, insira o responsável pelo recurso', 'error')
-            return redirect(url_for("novo_recurso"))
         if not descricao:
             flash('Por favor, deixe uma nota de descrição', 'error')
             return redirect(url_for("novo_recurso"))
         else:
-            tabela_recurso.salvar(nome=nome, responsavel=responsavel, descricao=descricao)
+            tabela_recurso.salvar(nome=nome, responsavel=current_user.nome, descricao=descricao)
             db_session.commit()
             return redirect(url_for("novo_recurso"))
 
@@ -332,7 +330,6 @@ def editar_recursos(id_recurso):
 @roles_required("Administrador", "Técnico", "Funcionário")
 def nova_ordem_servicos():
     if request.method == "POST":
-        responsavel = request.form.get("responsavel", "").strip()
         executor = request.form.get("executor", "").strip()
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
@@ -403,11 +400,59 @@ def editar_ordem_servicos(id_ordem_servico):
     return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico,
                            usuarios=usuarios, editar=editar_ordem_servicos)
 
+@app.route("/servicos/excluir/<id_ordem_servico>", methods=["GET", "POST"])
+@roles_required("Administrador")
+def excluir_servico(id_ordem_servico):
+    servico = tabela_servico.select_um_ordem_servico(id_ordem_servico)
+
+    if servico:
+        id_excluido = servico.id
+        responsavel_excluido = servico.responsavel
+        executor_excluido = servico.executor
+        prioridade_excluido = servico.prioridade
+        estado_excluido = servico.estado
+        data_abertura_excluido = servico.data_abertura
+        data_prazo_excluido = servico.data_prazo
+        descricao_excluido = servico.descricao
+        flash("Ordem de serviço excluida com sucesso", "success")
+        db_session.delete(servico)
+        db_session.commit()
+
+    #return render_template("listar_recursos.html", recurso=recurso, excluir = excluir_recurso)
+    return redirect(url_for("listar_ordem_servicos", servico=servico, excluir=excluir_servico))
+
 @app.route("/detalhes_os/<id_ordem_servico>", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def detalhes_os(id_ordem_servico):
     detalhes_ordem = tabela_servico.select_um_ordem_servico(id_ordem_servico)
     return render_template("detalhes_os.html", ordem_servico=detalhes_ordem)
+
+@app.route("/usuario/excluir/<id_usuario>", methods=["GET", "POST"])
+@roles_required("Administrador")
+def excluir_usuario(id_usuario):
+    usuario = tabela_servico.select_um_ordem_servico(id_usuario)
+
+    if usuario:
+        id_excluido = usuario.id
+        nome_excluido = usuario.nome
+        email_excluido = usuario.email
+        papel_excluido = usuario.papel
+        senha_hash_excluido = usuario.senha_hash
+        criado_em_excluido = usuario.criado_em
+        atualizado_em_excluido = usuario.atualizado_em
+        descricao_excluido = usuario.descricao
+        flash("Usuário excluido com sucesso", "success")
+        db_session.delete(usuario)
+        db_session.commit()
+
+    #return render_template("listar_usuarios.html", usuario=usuario, excluir=excluir_usuario)
+    return redirect(url_for("listar_usuarios", usuario=usuario, excluir=excluir_usuario))
+
+@app.route("/detalhes_usuarios/<id_usuario>", methods=["GET", "POST"])
+@roles_required("Administrador", "Técnico")
+def detalhes_usuario(id_usuario):
+    detalhes_usuario = tabela_usuario.select_um_usuario(id_usuario)
+    return render_template("detalhes_usuarios.html", usuario=detalhes_usuario)
 
 if __name__ == "__main__":
     app.run(debug=True)

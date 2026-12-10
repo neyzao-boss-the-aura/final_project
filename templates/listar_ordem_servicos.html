@@ -14,9 +14,7 @@
     <!-- "thead" serve como cabeçalho e "tbody" como informação-->
                 <thead>
                     <tr>
-                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
-                        <th>Info</th>
-                        {% endif %}
+                        <th>Id</th>
                         <th>Responsável</th>
                         <th>Executor</th>
                         <th>Prioridade</th>
@@ -30,13 +28,7 @@
                     <tbody>
                         {%for ordem_servico in ordem_servicos%}
                             <tr>
-                                {% if current_user.papel in ['Administrador', 'Técnico'] %}
-                                <td>
-                                    <div class="editar1">
-                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">Detalhes</a>
-                                    </div>
-                                </td>
-                                {% endif %}
+                                <td>{{ ordem_servico.id }}</td>
                                 <td>{{ ordem_servico.responsavel }}</td>
                                 <td>{{ ordem_servico.executor }}</td>
                                 <td>{{ ordem_servico.prioridade }}</td>
@@ -45,7 +37,15 @@
                                 {% if current_user.papel in ['Administrador', 'Técnico'] %}
                                 <td>
                                     <div class="editar1">
-                                        <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">ㅤEditarㅤ</a>
+                                        <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">Editar</a>
+                                    </div>
+                                    <br>
+                                    <div class="editar1">
+                                        <a href="{{ url_for('excluir_servico', id_ordem_servico=ordem_servico.id) }}">Excluir</a>
+                                    </div>
+                                    <br>
+                                    <div class="editar1">
+                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">Detalhes</a>
                                     </div>
                                 </td>
                                 {% endif %}

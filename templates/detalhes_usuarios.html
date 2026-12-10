@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block conteudo %}
+
+    <div class="botao4">
+    <a href="{{ url_for('listar_usuarios') }}" >  Listar Usuáriosㅤ</a>
+    </div>
+    <section class="painel">
+        <h2><span>Detalhes dos Usuários Cadastrados</span></h2>
+        <br>
+
+        {% if usuario %}
+            <table>
+    <!-- "thead" serve como cabeçalho e "tbody" como informação-->
+                <thead>
+                    <tr>
+                        <th>Id</th>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Papel</th>
+                        <th>Criação</th>
+                    </tr>
+                </thead>
+                    <tbody>
+                            <tr>
+                                <td>{{ usuario.id }}</td>
+                                <td>{{ usuario.nome }}</td>
+                                <td>{{ usuario.email }}</td>
+                                <td>{{ usuario.papel }}</td>
+                                <td>{{ usuario.criado_em }}</td>
+                            </tr>
+                    </tbody>
+            </table>
+        {% else %}
+            <p> Nenhum Usuário Cadastrado ainda </p>
+        {% endif %}
+    </section>
+
+{% endblock conteudo %}
