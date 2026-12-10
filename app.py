@@ -209,8 +209,8 @@ def excluir_equipamento(id_equipamento):
         db_session.delete(equipamento)
         db_session.commit()
 
-    return render_template("listar_equipamentos.html", equipamento=equipamento, excluir = excluir_equipamento)
-
+    #return render_template("listar_equipamentos.html", equipamento=equipamento, excluir = excluir_equipamento)
+    return redirect(url_for("listar_equipamentos", equipamento=equipamento, excluir = excluir_equipamento))
 @app.route("/equipamento/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def novo_equipamento():
@@ -276,8 +276,8 @@ def excluir_recurso(id_recurso):
         db_session.delete(recurso)
         db_session.commit()
 
-    return render_template("listar_recursos.html", recurso=recurso, excluir=excluir_recurso)
-
+    #return render_template("listar_recursos.html", recurso=recurso, excluir = excluir_recurso)
+    return redirect(url_for("listar_recursos", recurso=recurso, excluir=excluir_recurso))
 @app.route("/recurso/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def novo_recurso():
@@ -310,6 +310,23 @@ def novo_recurso():
 def editar_recursos(id_recurso):
     # Buscar a ordem no banco
     recurso = tabela_recurso.select_um_recurso(id_recurso)
+
+    if request.method == "POST":
+        nome = request.form.get("nome", "").strip()
+        descricao = request.form.get("descricao", "").strip()
+
+        if not nome:
+            flash('Por favor, selecione o nome do recurso', 'error')
+        if not descricao:
+            flash('Por favor, escreva a descrição', 'error')
+        else:
+            recurso.nome = nome
+            recurso.descricao = descricao
+            flash("Recurso atualizado com sucesso", "success")
+            db_session.commit()
+
+    return render_template("editar_recursos.html",
+                           recurso=recurso, editar=editar_recursos)
 
 @app.route("/ordem_servicos/nova", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico", "Funcionário")
