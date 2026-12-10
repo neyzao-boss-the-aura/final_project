@@ -18,6 +18,9 @@
                         <th> Nome </th>
                         <th> Responsável </th>
                         <th> Descrição </th>
+                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
+                        <th>Ações</th>
+                        {% endif %}
                     </tr>
                 </thead>
                     <tbody>
@@ -27,6 +30,12 @@
                                 <td>{{ recurso.nome }}</td>
                                 <td>{{ recurso.responsavel }}</td>
                                 <td>{{ recurso.descricao }}</td>
+                                <td>
+
+                                <div class="editar1">
+                                    <a href="{{ url_for('excluir_recurso', id_recurso=recurso.id) }}">ㅤExcluirㅤ</a>
+                                </div>
+                                </td>
                             </tr>
                         {% endfor %}
                     </tbody>

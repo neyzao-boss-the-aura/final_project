@@ -16,7 +16,9 @@
                         <th>Nome</th>
                         <th>Quantidade</th>
                         <th>Nota do Usuário</th>
+                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
                         <th>Ações</th>
+                        {% endif %}
                     </tr>
                 </thead>
                 <tbody>
@@ -26,11 +28,16 @@
                             <td>{{ equipamento.nome }}</td>
                             <td>{{ equipamento.quantidade }}</td>
                             <td>{{ equipamento.nota_usuario }}</td>
+                            {% if current_user.papel in ['Administrador', 'Técnico'] %}
                             <td>
-                                    <div class="editar1">
-                                        <a href="{{ url_for('editar_equipamentos', id_equipamento=equipamento.id) }}">ㅤEditarㅤ</a>
-                                    </div>
-                                </td>
+                                <div class="editar1">
+                                    <a href="{{ url_for('editar_equipamentos', id_equipamento=equipamento.id) }}">ㅤEditarㅤ</a>
+                                </div>
+                                <div class="editar1">
+                                    <a href="{{ url_for('excluir_equipamento', id_equipamento=equipamento.id) }}">ㅤExcluirㅤ</a>
+                                </div>
+                            </td>
+                            {% endif %}
                         </tr>
                     {% endfor %}
                 </tbody>

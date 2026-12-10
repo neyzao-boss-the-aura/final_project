@@ -195,6 +195,22 @@ def editar_usuario(id_usuario):
     #usuarios = tabela_usuario.select_todos_usuarios()
     return render_template("editar_usuarios.html", usuario=usuario, editar = editar_usuario)
 
+@app.route("/equipamentos/excluir/<id_equipamento>", methods=["GET", "POST"])
+@roles_required("Administrador")
+def excluir_equipamento(id_equipamento):
+    equipamento = tabela_equipamentos.select_um_equipamento(id_equipamento)
+
+    if equipamento:
+        id_excluido = equipamento.id
+        nome_excluido = equipamento.nome
+        quantidade_excluido = equipamento.quantidade
+        nota_usuario_excluido = equipamento.nota_usuario
+        flash("Equipamento excluido com sucesso", "success")
+        db_session.delete(equipamento)
+        db_session.commit()
+
+    return render_template("listar_equipamentos.html", equipamento=equipamento, excluir = excluir_equipamento)
+
 @app.route("/equipamento/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def novo_equipamento():
@@ -245,6 +261,22 @@ def editar_equipamentos(id_equipamento):
 
     return render_template("editar_equipamentos.html",
                            equipamento=equipamento, editar=editar_equipamentos)
+
+@app.route("/recursos/excluir/<id_recurso>", methods=["GET", "POST"])
+@roles_required("Administrador")
+def excluir_recurso(id_recurso):
+    recurso = tabela_recurso.select_um_recurso(id_recurso)
+
+    if recurso:
+        id_excluido = recurso.id
+        nome_excluido = recurso.nome
+        responsavel_excluido = recurso.responsavel
+        descricao_excluido = recurso.descricao
+        flash("Equipamento excluido com sucesso", "success")
+        db_session.delete(recurso)
+        db_session.commit()
+
+    return render_template("listar_recursos.html", recurso=recurso, excluir = excluir_recurso)
 
 @app.route("/recurso/novo", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
