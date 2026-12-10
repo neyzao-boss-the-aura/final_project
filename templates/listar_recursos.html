@@ -32,7 +32,11 @@
                                 <td>{{ recurso.descricao }}</td>
                                 <td>
                                     <div class="editar1">
-                                        <a href="{{ url_for('listar_recursos', id_recurso=recurso.id) }}">ㅤEditarㅤ</a>
+                                        <a href="{{ url_for('editar_recursos', id_recurso=recurso.id) }}">ㅤEditarㅤ</a>
+                                    </div>
+                                    <br>
+                                    <div class="editar1">
+                                        <a href="{{ url_for('excluir_recurso', id_recurso=recurso.id) }}">ㅤExcluirㅤ</a>
                                     </div>
                                 </td>
                             </tr>
