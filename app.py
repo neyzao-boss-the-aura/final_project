@@ -205,7 +205,7 @@ def excluir_equipamento(id_equipamento):
         nome_excluido = equipamento.nome
         quantidade_excluido = equipamento.quantidade
         nota_usuario_excluido = equipamento.nota_usuario
-        flash("Equipamento excluido com sucesso", "success")
+        flash("Equipamento excluído com sucesso", "success")
         db_session.delete(equipamento)
         db_session.commit()
 
@@ -272,7 +272,7 @@ def excluir_recurso(id_recurso):
         nome_excluido = recurso.nome
         responsavel_excluido = recurso.responsavel
         descricao_excluido = recurso.descricao
-        flash("Equipamento excluido com sucesso", "success")
+        flash("Recurso excluído com sucesso", "success")
         db_session.delete(recurso)
         db_session.commit()
 

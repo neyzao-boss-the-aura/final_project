@@ -463,3 +463,10 @@ p {
     font-weight: bold;
 }
 
+.flash-container {
+    height: auto;
+    width: 175px;
+    background-color: #ffecea;
+    border-radius: 10px;
+}
+
