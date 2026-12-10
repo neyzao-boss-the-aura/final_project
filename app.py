@@ -430,7 +430,7 @@ def detalhes_os(id_ordem_servico):
 @app.route("/usuario/excluir/<id_usuario>", methods=["GET", "POST"])
 @roles_required("Administrador")
 def excluir_usuario(id_usuario):
-    usuario = tabela_servico.select_um_ordem_servico(id_usuario)
+    usuario = tabela_usuario.select_um_usuario(id_usuario)
 
     if usuario:
         id_excluido = usuario.id
@@ -440,7 +440,6 @@ def excluir_usuario(id_usuario):
         senha_hash_excluido = usuario.senha_hash
         criado_em_excluido = usuario.criado_em
         atualizado_em_excluido = usuario.atualizado_em
-        descricao_excluido = usuario.descricao
         flash("Usuário excluido com sucesso", "success")
         db_session.delete(usuario)
         db_session.commit()

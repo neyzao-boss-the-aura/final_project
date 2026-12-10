@@ -2,15 +2,14 @@
 
 {% block conteudo %}
     <section class="painel formulario">
-        <h2><span>Editar Papel do Usuário ({{ usuario.nome }})</span></h2>
+        <h2><span>Editar Papel do Usuário ({{ usuario.nome }} - {{ usuario.papel }})</span></h2>
         <form method="POST" action="{{ url_for('editar_usuario', id_usuario=usuario.id) }}">
             <label for="papel">Papel</label>
             <select id="papel" name="papel">
-                <option value="{{ usuario.papel }}" selected>{{ usuario.papel }}</option>
-                <option value="Administrador">Administrador</option>
-                <option value="Técnico">Técnico</option>
-                <option value="Funcionário">Funcionário</option>
                 <option value="Visitante">Visitante</option>
+                <option value="Funcionário">Funcionário</option>
+                <option value="Técnico">Técnico</option>
+                <option value="Administrador">Administrador</option>
             </select>
             <br>
 
