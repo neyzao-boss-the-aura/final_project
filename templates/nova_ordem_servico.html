@@ -7,11 +7,11 @@
         <form method="POST" action="{{ url_for('nova_ordem_servicos') }}">
                     <br>
                     <label for="executor">Executor da OS</label>
-                    <select id="executor" name="executor" required>
+                    <select id="executor" name="executor">
                         {% for usuario in usuarios %}
                             {% if not usuario.papel == 'Funcionário' %}
                                 {% if not usuario.papel == 'Visitante' %}
-                                <option value="{{ usuario.nome }}">{{ usuario.nome }}</option>
+                                <option value="{{ usuario.id }}">{{ usuario.nome }}</option>
                                 {% endif %}
                             {% endif %}
                         {% endfor %}
@@ -33,6 +33,24 @@
                         <option> Concluído </option>
                     </select>
                     <br>
+
+                    {% if current_user.papel == "Administrador" or current_user.papel == "Técnico" %}
+                    <label for="estado">Equipamento</label>
+                    <select id="equipamento" name="equipamento">
+                        {% for equipamento in equipamentos %}
+                            <option value="{{ equipamento.id }}">{{ equipamento.nome }}</option>
+                        {% endfor %}
+                    </select>
+                    <br>
+
+                    <label for="estado">Recurso</label>
+                    <select id="recurso" name="recurso">
+                        {% for recurso in recursos %}
+                            <option value="{{ recurso.id }}">{{ recurso.nome }}</option>
+                        {% endfor %}
+                    </select>
+                    <br>
+                    {% endif %}
 
                     <label for="data_prazo">Prazo</label>
                     <input type="date" id="data_prazo" name="data_prazo">

@@ -16,12 +16,12 @@ def select_todos_ordem():
     ordens = db_session.execute(ordens_sql).scalars().all()
     return ordens
 
-def select_ordem_por_usuario(nome_usuario):
+def select_ordem_por_usuario(id_usuario):
     # Buscar todos as OS no banco
     # 1- Montar o select
 
     ordens_sql = select (Ordem)
-    ordens_sql = select(Ordem).where(Ordem.responsavel == nome_usuario)
+    ordens_sql = select(Ordem).where(Ordem.responsavel == id_usuario)
     # 2- Executar o select
     ordens = db_session.execute(ordens_sql).scalars().all()
     return ordens

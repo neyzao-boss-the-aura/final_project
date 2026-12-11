@@ -28,7 +28,11 @@
                             <tr>
                                 <td>{{ recurso.id }}</td>
                                 <td>{{ recurso.nome }}</td>
-                                <td>{{ recurso.responsavel }}</td>
+                                <td>
+                                  {{ usuarios_por_id[recurso.responsavel].nome
+                                     if recurso.responsavel in usuarios_por_id
+                                     else "—" }}
+                                </td>
                                 <td>{{ recurso.descricao }}</td>
                                 <td>
                                     <div class="editar1">

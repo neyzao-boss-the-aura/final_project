@@ -25,31 +25,53 @@ class Equipamento(Base):
     def __repr__(self):
         return f"{self.nome}"
 
-class Ordem(Base):
-    __tablename__ = "ordens"
-
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    responsavel = Column(String(50))
-    executor = Column(String(50))
-    prioridade = Column(String(50))
-    estado = Column(String(50))
-    data_abertura = Column(Date, default=date.today)
-    data_prazo = Column(Date)
-    descricao = Column(String(350))
-
-    def __repr__(self):
-        return f"{self.id}"
-
 class Recurso(Base):
     __tablename__ = "recursos"
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     nome = Column(String(50), nullable=False)
-    responsavel = Column(String(50), nullable=False)
+    responsavel = Column(Integer, ForeignKey('usuarios.id'), nullable=False)
     descricao = Column(String(300))
 
     def __repr__(self):
         return f"{self.nome}"
+
+class Ordem(Base):
+    __tablename__ = "ordens"
+
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    responsavel = Column(Integer, ForeignKey('usuarios.id'), nullable=False)
+    executor = Column(Integer, ForeignKey('usuarios.id'), nullable=False)
+    prioridade = Column(String(50))
+    estado = Column(String(50))
+    equipamento = Column(Integer, ForeignKey('equipamentos.id'), nullable=True)
+    data_abertura = Column(Date, default=date.today)
+    data_prazo = Column(Date)
+    descricao = Column(String(350))
+
+    # Relação da OS com os itens
+    recursos = relationship("RecursoOS", cascade="all, delete-orphan")
+    responsavel_usuario = relationship(
+        "Usuario",
+        foreign_keys=[responsavel]
+    )
+    executor_usuario = relationship(
+        "Usuario",
+        foreign_keys=[executor]
+    )
+    equipamentos = relationship("Equipamento")
+
+    def __repr__(self):
+        return f"{self.id}"
+
+class RecursoOS(Base):
+    __tablename__ = "recursos_ordens"
+    id = Column(Integer, primary_key=True, autoincrement=True)
+    id_ordem = Column(Integer, ForeignKey('ordens.id'), nullable=False)
+    id_recurso = Column(Integer, ForeignKey('recursos.id'), nullable=False)
+
+    # Relacionamentos
+    recurso = relationship("Recurso")
 
 class Usuario(Base, UserMixin):
     __tablename__ = "usuarios"

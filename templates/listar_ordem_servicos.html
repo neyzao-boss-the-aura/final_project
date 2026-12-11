@@ -14,9 +14,6 @@
     <!-- "thead" serve como cabeçalho e "tbody" como informação-->
                 <thead>
                     <tr>
-                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
-                        <th>Info</th>
-                        {% endif %}
                         <th>Responsável</th>
                         <th>Executor</th>
                         <th>Prioridade</th>
@@ -25,20 +22,17 @@
                         {% if current_user.papel in ['Administrador', 'Técnico'] %}
                         <th>Ações</th>
                         {% endif %}
+                        {% if current_user.papel in ['Administrador', 'Técnico'] %}
+                        <th>Info</th>
+                        {% endif %}
                     </tr>
                 </thead>
                     <tbody>
                         {%for ordem_servico in ordem_servicos%}
                             <tr>
-                                {% if current_user.papel in ['Administrador', 'Técnico'] %}
-                                <td>
-                                    <div class="detalhes">
-                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">ㅤDetalhesㅤ</a>
-                                    </div>
                                 </td>
-                                {% endif %}
-                                <td>{{ ordem_servico.responsavel }}</td>
-                                <td>{{ ordem_servico.executor }}</td>
+                                <td>{{ ordem_servico.responsavel_usuario.nome }}</td>
+                                <td>{{ ordem_servico.executor_usuario.nome }}</td>
                                 <td>{{ ordem_servico.prioridade }}</td>
                                 <td>{{ ordem_servico.estado }}</td>
                                 <td>{{ ordem_servico.data_prazo }}</td>
@@ -46,6 +40,13 @@
                                 <td>
                                     <div class="editar1">
                                         <a href="{{ url_for('editar_ordem_servicos', id_ordem_servico=ordem_servico.id) }}">ㅤEditarㅤ</a>
+                                    </div>
+                                </td>
+                                {% endif %}
+                                {% if current_user.papel in ['Administrador', 'Técnico'] %}
+                                <td>
+                                    <div class="detalhes">
+                                        <a href="{{ url_for('detalhes_os', id_ordem_servico=ordem_servico.id) }}">ㅤDetalhesㅤ</a>
                                     </div>
                                 </td>
                                 {% endif %}

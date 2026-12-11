@@ -30,6 +30,7 @@ def inicio ():
 login_manager = LoginManager(app)
 login_manager.login_view = "login"
 login_manager.login_message = "Faça login para acessar"
+login_manager.login_message_category = "error"
 
 #Prevenir gargalo "too many connections"
 @app.teardown_appcontext
@@ -160,7 +161,9 @@ def listar_usuarios():
 @roles_required("Administrador", "Técnico")
 def listar_recursos():
     novo_recurso = tabela_recurso.select_todos_recursos()
-    return render_template("listar_recursos.html", recursos=novo_recurso)
+    usuarios = tabela_usuario.select_todos_usuarios()  # use o método real do seu projeto
+    usuarios_por_id = {usuario.id: usuario for usuario in usuarios}
+    return render_template("listar_recursos.html", recursos=novo_recurso, usuarios_por_id=usuarios_por_id)
 
 @app.route("/ordem_servicos", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico", "Funcionário")
@@ -283,7 +286,7 @@ def excluir_recurso(id_recurso):
 def novo_recurso():
     if request.method == "POST":
         nome = request.form.get("nome", "").strip()
-        responsavel = request.form.get("responsavel", "").strip()
+        responsavel = int(request.form.get("responsavel", "").strip())
         descricao = request.form.get("descricao", "").strip()
 
         if not nome:
@@ -355,7 +358,7 @@ def nova_ordem_servicos():
             return redirect(url_for("nova_ordem_servicos"))
 
         else:
-            tabela_servico.salvar(responsavel=current_user.nome, executor=executor,
+            tabela_servico.salvar(responsavel=current_user.id, executor=executor,
                                   prioridade=prioridade, estado=estado,
                                   data_prazo=data_prazo, descricao=descricao)
             db_session.commit()
@@ -363,8 +366,10 @@ def nova_ordem_servicos():
 
     nova_ordem_servicos = tabela_servico.select_todos_ordem()
     usuarios = tabela_usuario.select_todos_usuarios()
+    equipamentos = db_session.query(Equipamento).all()
+    recursos = db_session.query(Recurso).all()
 
-    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios)
+    return render_template("nova_ordem_servico.html", nova_ordem_servicos=nova_ordem_servicos, usuarios=usuarios, equipamentos=equipamentos, recursos=recursos)
 
 @app.route("/ordem_servicos_editar/<id_ordem_servico>", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
@@ -374,7 +379,7 @@ def editar_ordem_servicos(id_ordem_servico):
     usuarios = tabela_usuario.select_todos_usuarios()
     #Salvar as alterações
     if request.method == "POST":
-        executor = request.form.get("executor", "").strip()
+        executor = int(request.form.get("executor", "").strip())
         prioridade = request.form.get("prioridade", "").strip()
         estado = request.form.get("estado", "").strip()
         data_prazo = request.form.get("data_prazo", "").strip()
@@ -400,14 +405,18 @@ def editar_ordem_servicos(id_ordem_servico):
             flash("Ordem de Serviço atualizada com sucesso", "success")
             db_session.commit()
 
+    equipamentos = db_session.query(Equipamento).all()
+    recursos = db_session.query(Recurso).all()
     return render_template("editar_ordem_servicos.html", ordem_servico=ordem_servico,
-                           usuarios=usuarios, editar=editar_ordem_servicos)
+                           usuarios=usuarios,recursos=recursos, editar=editar_ordem_servicos, equipamentos=equipamentos)
 
 @app.route("/detalhes_os/<id_ordem_servico>", methods=["GET", "POST"])
 @roles_required("Administrador", "Técnico")
 def detalhes_os(id_ordem_servico):
     detalhes_ordem = tabela_servico.select_um_ordem_servico(id_ordem_servico)
-    return render_template("detalhes_os.html", ordem_servico=detalhes_ordem)
+    todos_recursos = tabela_recurso.select_um_recurso(id_ordem_servico)
+    equipamentos = tabela_equipamentos.select_um_equipamento(id_ordem_servico)
+    return render_template("detalhes_os.html", ordem_servico=detalhes_ordem, recursos=todos_recursos, equipamentos=equipamentos)
 
 if __name__ == "__main__":
     app.run(debug=True)

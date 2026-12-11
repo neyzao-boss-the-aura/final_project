@@ -10,33 +10,52 @@
         <br>
 
         {% if ordem_servico %}
-            <table>
-    <!-- "thead" serve como cabeçalho e "tbody" como informação-->
-                <thead>
-                    <tr>
-                        <th>Id</th>
-                        <th>Responsável</th>
-                        <th>Executor</th>
-                        <th>Prioridade</th>
-                        <th>Estado</th>
-                        <th>Data de Abertura</th>
-                        <th>Data de Prazo</th>
-                        <th>Descrição</th>
-                    </tr>
-                </thead>
-                    <tbody>
-                            <tr>
-                                <td>{{ ordem_servico.id }}</td>
-                                <td>{{ ordem_servico.responsavel }}</td>
-                                <td>{{ ordem_servico.executor }}</td>
-                                <td>{{ ordem_servico.prioridade }}</td>
-                                <td>{{ ordem_servico.estado }}</td>
-                                <td>{{ ordem_servico.data_abertura }}</td>
-                                <td>{{ ordem_servico.data_prazo }}</td>
-                                <td>{{ ordem_servico.descricao }}</td>
-                            </tr>
-                    </tbody>
-            </table>
+            <table border="1">
+    <tbody>
+        <tr>
+            <th>Id</th>
+            <td>{{ ordem_servico.id }}</td>
+        </tr>
+        <tr>
+            <th>Responsável</th>
+            <td>{{ ordem_servico.responsavel_usuario.nome }}</td>
+        </tr>
+        <tr>
+            <th>Executor</th>
+            <td>{{ ordem_servico.executor_usuario.nome }}</td>
+        </tr>
+        <tr>
+            <th>Prioridade</th>
+            <td>{{ ordem_servico.prioridade }}</td>
+        </tr>
+        <tr>
+            <th>Estado</th>
+            <td>{{ ordem_servico.estado }}</td>
+        </tr>
+        <tr>
+            <th>Equipamento</th>
+            <td>{{ equipamentos.nome }}</td>
+        </tr>
+        <tr>
+            <th>Recursos</th>
+            <td>
+                {{ recursos.nome }}
+            </td>
+        </tr>
+        <tr>
+            <th>Data de Abertura</th>
+            <td>{{ ordem_servico.data_abertura }}</td>
+        </tr>
+        <tr>
+            <th>Data de Prazo</th>
+            <td>{{ ordem_servico.data_prazo }}</td>
+        </tr>
+        <tr>
+            <th>Descrição</th>
+            <td>{{ ordem_servico.descricao }}</td>
+        </tr>
+    </tbody>
+</table>
         {% else %}
             <p> Nenhuma Ordem de Serviço Cadastrada ainda </p>
         {% endif %}
