@@ -232,7 +232,7 @@ def novo_equipamento():
             flash('Por favor, deixe uma nota do usuário', 'error')
             return redirect(url_for("novo_equipamento"))
 
-        tabela_equipamentos.salvar(nome=nome, quantidade=quantidade, nota_usuario=nota_usuario)
+        tabela_equipamentos.salvar(nome=nome, responsavel=current_user.nome, quantidade=quantidade, nota_usuario=nota_usuario)
         return redirect(url_for("novo_equipamento"))
 
     equipamentos_lista = tabela_equipamentos.select_todos_equipamentos()

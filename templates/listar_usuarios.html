@@ -28,14 +28,6 @@
                                 <div class="editar">
                                     <a href="{{ url_for('editar_usuario', id_usuario=usuario.id) }}">ㅤMudar Papelㅤ</a>
                                 </div>
-                                <br>
-                                <div class="editar">
-                                    <a href="{{ url_for('excluir_usuario', id_usuario=usuario.id) }}">ㅤExcluirㅤ</a>
-                                </div>
-                                <br>
-                                <div class="editar">
-                                    <a href="{{ url_for('detalhes_usuario', id_usuario=usuario.id) }}">ㅤDetalhesㅤ</a>
-                                </div>
                             </td>
                             {% endif %}
                         </tr>
