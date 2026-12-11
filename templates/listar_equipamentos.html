@@ -14,6 +14,7 @@
                     <tr>
                         <th>Id</th>
                         <th>Nome</th>
+                        <th>Responsável</th>
                         <th>Quantidade</th>
                         <th>Nota do Usuário</th>
                         {% if current_user.papel in ['Administrador', 'Técnico'] %}
@@ -26,6 +27,7 @@
                         <tr>
                             <td>{{ equipamento.id }}</td>
                             <td>{{ equipamento.nome }}</td>
+                            <td>{{ equipamento.responsavel }}</td>
                             <td>{{ equipamento.quantidade }}</td>
                             <td>{{ equipamento.nota_usuario }}</td>
                             {% if current_user.papel in ['Administrador', 'Técnico'] %}

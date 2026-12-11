@@ -19,6 +19,7 @@ class Equipamento(Base):
 
     id = Column(Integer, primary_key=True, autoincrement=True)
     nome = Column(String(50), nullable=False)
+    responsavel = Column(String(50), nullable=False)
     quantidade = Column(Integer, default=0)
     nota_usuario = Column(String(300), default=0)
 
